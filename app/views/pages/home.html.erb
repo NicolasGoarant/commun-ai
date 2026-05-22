@@ -55,15 +55,23 @@
   </p>
 </section>
 
-<section class="container mx-auto px-5 py-12">
-  <div class="flex justify-end mb-4">
-    <%= link_to "Voir la liste →", projets_path, class: "text-sm font-medium text-accent hover:text-accent-glow" %>
-  </div>
+<section class="bg-parchment-light py-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mb-8">
+      <h2 class="font-serif italic text-2xl text-ink" style="font-weight: 400;">La carte des <%= @nombre_projets %> projets</h2>
+      <p class="font-sans text-sm text-ink-soft uppercase tracking-widest mt-1">Mise à jour mensuelle</p>
+      <div class="w-16 h-px bg-rule my-6"></div>
+    </div>
 
-  <div class="rounded-lg overflow-hidden border border-stone-200 shadow-sm bg-white"
-       data-controller="carte"
-       data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>">
-    <div data-carte-target="map" style="height: 600px;" class="w-full"></div>
+    <div class="rounded-lg overflow-hidden border-2 border-rule shadow-xl bg-white"
+         data-controller="carte"
+         data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>">
+      <div data-carte-target="map" style="height: 600px;" class="w-full"></div>
+    </div>
+
+    <p class="font-serif italic text-ink-soft text-xs text-center mt-4">
+      Cliquez un point pour ouvrir la fiche. Les clusters regroupent les projets proches.
+    </p>
   </div>
 </section>
 
