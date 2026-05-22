@@ -1,3 +1,6 @@
-<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
-  <rect width="100%" height="100%" fill="red"/>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="12" fill="#1c1917"/>
+  <text x="32" y="42" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
+        font-size="32" font-weight="700" text-anchor="middle" fill="#ffffff">c</text>
+  <circle cx="48" cy="48" r="6" fill="#ea580c"/>
 </svg>
