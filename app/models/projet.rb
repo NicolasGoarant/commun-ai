@@ -7,6 +7,7 @@ class Projet < ApplicationRecord
     "Métropole",
     "Département",
     "Région",
+    "Collectivité unique",
     "Syndicat mixte",
     "EPCI",
     "Autre"
