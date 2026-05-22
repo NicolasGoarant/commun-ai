@@ -76,7 +76,7 @@ export default class extends Controller {
     this.map = L.map(this.mapTarget, {
       center: [46.8, 2.5],
       zoom: 6,
-      scrollWheelZoom: false
+      scrollWheelZoom: true
     })
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
