@@ -1,0 +1,120 @@
+<%
+  # Positions stylisées dans un viewBox 0 0 600 600 — évocation, pas exactitude
+  villes_principales = [
+    { x: 330, y: 200, nom: "Paris",       r: 7 },
+    { x: 395, y: 340, nom: "Lyon",        r: 6 },
+    { x: 395, y: 470, nom: "Marseille",   r: 6 },
+    { x: 150, y: 295, nom: "Nantes",      r: 5 },
+    { x: 485, y: 195, nom: "Strasbourg",  r: 5 },
+    { x: 165, y: 405, nom: "Bordeaux",    r: 5 },
+    { x: 240, y: 460, nom: "Toulouse",    r: 5 },
+    { x: 340, y: 120, nom: "Lille",       r: 5 }
+  ]
+
+  # 30 points lumineux répartis sur le territoire (positions fixes pour rendu stable)
+  projets = [
+    [340, 195], [325, 210], [310, 195], [355, 215], [395, 340],
+    [385, 360], [395, 470], [415, 460], [160, 295], [145, 310],
+    [485, 200], [495, 220], [170, 405], [180, 395], [240, 460],
+    [230, 445], [340, 125], [350, 135], [275, 175], [435, 380],
+    [205, 245], [285, 380], [355, 280], [445, 295], [125, 350],
+    [310, 320], [380, 165], [265, 415], [470, 415], [220, 200]
+  ]
+%>
+
+<style>
+  @keyframes pulse-glow {
+    0%, 100% { r: var(--r-base); filter: drop-shadow(0 0 0 transparent); opacity: 0.85; }
+    50%      { r: calc(var(--r-base) + 1.5);
+               filter: drop-shadow(0 0 6px #fb923c);
+               opacity: 1; }
+  }
+  .projet-dot {
+    fill: #ea580c;
+    --r-base: 4;
+    animation: pulse-glow 3.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  <% projets.each_with_index do |_, i| %>
+  .projet-dot:nth-child(<%= i + 1 %>) { animation-delay: <%= ((i * 0.123) % 3.6).round(2) %>s; }
+  <% end %>
+</style>
+
+<div class="relative w-full h-full">
+  <%# Ornements de coin "fiche d'archive" %>
+  <svg class="absolute top-0 left-0 w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M0 8 V0 H8" stroke="#6b5d44" stroke-width="1"/>
+  </svg>
+  <svg class="absolute top-0 right-0 w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M16 0 H24 V8" stroke="#6b5d44" stroke-width="1"/>
+  </svg>
+  <svg class="absolute bottom-0 left-0 w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M0 16 V24 H8" stroke="#6b5d44" stroke-width="1"/>
+  </svg>
+  <svg class="absolute bottom-0 right-0 w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M16 24 H24 V16" stroke="#6b5d44" stroke-width="1"/>
+  </svg>
+
+  <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"
+       class="w-full h-full" preserveAspectRatio="xMidYMid meet"
+       role="img" aria-label="Carte stylisée de la France métropolitaine, 30 projets recensés">
+
+    <%# Trame faible en fond — quadrillage subtil de fiche %>
+    <defs>
+      <pattern id="grille" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0 L0 0 0 40" fill="none" stroke="#c9b896" stroke-width="0.4" opacity="0.35"/>
+      </pattern>
+    </defs>
+    <rect width="600" height="600" fill="url(#grille)"/>
+
+    <%# Hexagone français simplifié %>
+    <path d="
+      M 340 78
+      Q 420 70 500 165
+      Q 545 225 540 290
+      Q 525 360 475 430
+      Q 395 470 320 505
+      Q 225 505 145 470
+      Q 75 415 55 355
+      Q 35 310 55 275
+      Q 35 245 25 220
+      Q 90 205 145 220
+      Q 170 205 185 175
+      Q 255 115 340 78
+      Z"
+      fill="#faf6ec"
+      stroke="#2a2418"
+      stroke-width="1.4"
+      stroke-linejoin="round"/>
+
+    <%# Tracés en pointillés très fins entre les principales villes (suggestion de réseau) %>
+    <g stroke="#6b5d44" stroke-width="0.6" stroke-dasharray="2 4" fill="none" opacity="0.55">
+      <%# Paris au centre, rayonnement %>
+      <line x1="330" y1="200" x2="395" y2="340"/>
+      <line x1="330" y1="200" x2="485" y2="195"/>
+      <line x1="330" y1="200" x2="150" y2="295"/>
+      <line x1="330" y1="200" x2="340" y2="120"/>
+      <%# Triangle sud %>
+      <line x1="165" y1="405" x2="240" y2="460"/>
+      <line x1="240" y1="460" x2="395" y2="470"/>
+      <line x1="395" y1="470" x2="395" y2="340"/>
+    </g>
+
+    <%# Villes principales — points plus marqués, en encre %>
+    <g>
+      <% villes_principales.each do |v| %>
+        <circle cx="<%= v[:x] %>" cy="<%= v[:y] %>" r="<%= v[:r].to_f * 0.45 %>" fill="#2a2418"/>
+      <% end %>
+      <%# Label Paris uniquement %>
+      <text x="343" y="196" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#2a2418">Paris</text>
+    </g>
+
+    <%# 30 points lumineux IA — accent orange %>
+    <g>
+      <% projets.each do |(x, y)| %>
+        <circle class="projet-dot" cx="<%= x %>" cy="<%= y %>" r="4"/>
+      <% end %>
+    </g>
+  </svg>
+</div>

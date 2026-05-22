@@ -1,29 +1,38 @@
 <% content_for :title, "commun.ai — Observatoire de l'IA dans les collectivités locales" %>
 
-<section class="bg-white border-b border-stone-200">
-  <div class="container mx-auto px-5 py-16 lg:py-20 text-center">
-    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 max-w-4xl mx-auto">
-      L'observatoire des projets d'IA<br>
-      dans les <span class="text-orange-600">collectivités locales</span>
-    </h1>
-    <p class="mt-6 text-lg text-stone-600 max-w-2xl mx-auto">
-      Cartographier, documenter et rendre lisible ce que les communes, départements et régions
-      font réellement avec l'intelligence artificielle.
-    </p>
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <div class="grid md:grid-cols-5 gap-12 items-center">
+    <div class="md:col-span-3">
+      <% mois_fr = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] %>
+      <span class="font-serif italic text-ink-soft text-sm">— Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —</span>
 
-    <div class="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
-      <div class="text-center">
-        <div class="text-4xl font-bold text-orange-600"><%= @nombre_projets %></div>
-        <div class="mt-1 text-sm uppercase tracking-wider text-stone-500">Projets recensés</div>
+      <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight text-balance mt-6" style="font-weight: 400;">
+        L'observatoire des projets d'IA<br>
+        dans les <em class="italic text-accent">collectivités locales</em><br>
+        <span class="text-ink-soft" style="font-weight: 300;">françaises.</span>
+      </h1>
+
+      <p class="font-sans text-lg text-ink-soft leading-relaxed max-w-xl mt-6">
+        Cartographier, documenter et rendre lisible ce que les communes, départements et régions
+        font réellement avec l'intelligence artificielle.
+      </p>
+
+      <div class="w-24 h-px bg-rule mt-8"></div>
+
+      <p class="font-serif italic text-ink-soft text-base mt-6">
+        <%= @nombre_projets %> projets <span class="text-rule">·</span>
+        <%= @nombre_collectivites %> collectivités <span class="text-rule">·</span>
+        <%= Projet::DOMAINES.size %> domaines
+      </p>
+    </div>
+
+    <div class="md:col-span-2">
+      <div class="relative aspect-square p-4 border border-ink-soft/40 bg-parchment-light/60">
+        <%= render "pages/carte_hero_svg" %>
       </div>
-      <div class="text-center">
-        <div class="text-4xl font-bold text-orange-600"><%= @nombre_collectivites %></div>
-        <div class="mt-1 text-sm uppercase tracking-wider text-stone-500">Collectivités</div>
-      </div>
-      <div class="text-center">
-        <div class="text-4xl font-bold text-orange-600"><%= Projet::DOMAINES.size %></div>
-        <div class="mt-1 text-sm uppercase tracking-wider text-stone-500">Domaines</div>
-      </div>
+      <p class="font-serif italic text-ink-soft text-xs text-center mt-4">
+        <%= @nombre_projets %> points lumineux. <%= @nombre_projets %> projets recensés.
+      </p>
     </div>
   </div>
 </section>
