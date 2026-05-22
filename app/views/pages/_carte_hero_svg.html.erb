@@ -1,24 +1,38 @@
 <%
-  # Positions stylisées dans un viewBox 0 0 600 600 — évocation, pas exactitude
+  # Positions calibrées sur une projection plate (lng -5°..+8.5°, lat 42.5°..51°)
+  # dans un viewBox 0 0 600 600 — évocation soignée, pas exactitude géodésique.
   villes_principales = [
-    { x: 330, y: 200, nom: "Paris",       r: 7 },
-    { x: 395, y: 340, nom: "Lyon",        r: 6 },
-    { x: 395, y: 470, nom: "Marseille",   r: 6 },
-    { x: 150, y: 295, nom: "Nantes",      r: 5 },
-    { x: 485, y: 195, nom: "Strasbourg",  r: 5 },
-    { x: 165, y: 405, nom: "Bordeaux",    r: 5 },
-    { x: 240, y: 460, nom: "Toulouse",    r: 5 },
-    { x: 340, y: 120, nom: "Lille",       r: 5 }
+    { x: 321, y: 181, nom: "Paris",       r: 7 },
+    { x: 409, y: 356, nom: "Lyon",        r: 6 },
+    { x: 425, y: 488, nom: "Marseille",   r: 6 },
+    { x: 182, y: 274, nom: "Nantes",      r: 5 },
+    { x: 505, y: 200, nom: "Strasbourg",  r: 5 },
+    { x: 217, y: 409, nom: "Bordeaux",    r: 5 },
+    { x: 289, y: 478, nom: "Toulouse",    r: 5 },
+    { x: 347, y:  90, nom: "Lille",       r: 5 }
   ]
 
-  # 30 points lumineux répartis sur le territoire (positions fixes pour rendu stable)
+  # 30 points lumineux — clusters réalistes (Île-de-France, Lyon, Marseille...)
   projets = [
-    [340, 195], [325, 210], [310, 195], [355, 215], [395, 340],
-    [385, 360], [395, 470], [415, 460], [160, 295], [145, 310],
-    [485, 200], [495, 220], [170, 405], [180, 395], [240, 460],
-    [230, 445], [340, 125], [350, 135], [275, 175], [435, 380],
-    [205, 245], [285, 380], [355, 280], [445, 295], [125, 350],
-    [310, 320], [380, 165], [265, 415], [470, 415], [220, 200]
+    # Île-de-France (10)
+    [315, 175], [325, 180], [330, 195], [315, 190], [320, 185],
+    [335, 175], [340, 188], [325, 200], [310, 198], [340, 200],
+    # Lyon (4)
+    [405, 350], [415, 360], [400, 365], [410, 348],
+    # Marseille / PACA (3)
+    [428, 484], [445, 478], [453, 465],
+    # Bordeaux (2)
+    [215, 405], [225, 418],
+    # Toulouse (2)
+    [290, 470], [298, 482],
+    # Nantes / Ouest (2)
+    [180, 275], [200, 288],
+    # Strasbourg / Alsace (2)
+    [490, 215], [498, 200],
+    # Lille / Hauts-de-France (2)
+    [342, 92], [355, 108],
+    # Centre + divers (3)
+    [255, 308], [310, 305], [365, 295]
   ]
 %>
 
@@ -68,37 +82,64 @@
     </defs>
     <rect width="600" height="600" fill="url(#grille)"/>
 
-    <%# Hexagone français simplifié %>
+    <%#
+      Silhouette France métropolitaine — projection plate calibrée.
+      Sens horaire depuis Bray-Dunes / Dunkerque (pointe Nord).
+      On rend explicites : pointe bretonne (Brest), presqu'île du Cotentin (Cherbourg),
+      golfe du Lion (côte sud concave), corner sud-ouest (Hendaye), bulge alpin (Briançon),
+      angle nord-est (Alsace).
+    %>
     <path d="
-      M 340 78
-      Q 420 70 500 165
-      Q 545 225 540 290
-      Q 525 360 475 430
-      Q 395 470 320 505
-      Q 225 505 145 470
-      Q 75 415 55 355
-      Q 35 310 55 275
-      Q 35 245 25 220
-      Q 90 205 145 220
-      Q 170 205 185 175
-      Q 255 115 340 78
+      M 325,62
+      Q 358,80 380,96
+      L 412,128
+      Q 470,138 525,148
+      Q 528,178 515,202
+      Q 495,232 484,258
+      Q 463,295 460,330
+      Q 460,365 472,400
+      Q 484,430 502,465
+      Q 482,488 447,505
+      Q 425,498 423,494
+      Q 405,485 375,488
+      Q 360,505 348,532
+      Q 305,535 272,528
+      Q 222,520 184,495
+      L 178,488
+      Q 192,455 197,418
+      Q 200,378 197,330
+      Q 180,296 158,266
+      L 142,260
+      Q 118,255 95,247
+      Q 76,238 65,230
+      L 70,215
+      Q 100,206 138,206
+      Q 158,206 170,209
+      Q 178,206 182,195
+      Q 184,180 183,160
+      L 184,135
+      Q 194,142 197,150
+      Q 222,150 244,144
+      Q 258,138 280,125
+      Q 295,98 306,72
       Z"
       fill="#faf6ec"
       stroke="#2a2418"
       stroke-width="1.4"
-      stroke-linejoin="round"/>
+      stroke-linejoin="round"
+      stroke-linecap="round"/>
 
     <%# Tracés en pointillés très fins entre les principales villes (suggestion de réseau) %>
     <g stroke="#6b5d44" stroke-width="0.6" stroke-dasharray="2 4" fill="none" opacity="0.55">
       <%# Paris au centre, rayonnement %>
-      <line x1="330" y1="200" x2="395" y2="340"/>
-      <line x1="330" y1="200" x2="485" y2="195"/>
-      <line x1="330" y1="200" x2="150" y2="295"/>
-      <line x1="330" y1="200" x2="340" y2="120"/>
+      <line x1="321" y1="181" x2="409" y2="356"/>
+      <line x1="321" y1="181" x2="505" y2="200"/>
+      <line x1="321" y1="181" x2="182" y2="274"/>
+      <line x1="321" y1="181" x2="347" y2="90"/>
       <%# Triangle sud %>
-      <line x1="165" y1="405" x2="240" y2="460"/>
-      <line x1="240" y1="460" x2="395" y2="470"/>
-      <line x1="395" y1="470" x2="395" y2="340"/>
+      <line x1="217" y1="409" x2="289" y2="478"/>
+      <line x1="289" y1="478" x2="425" y2="488"/>
+      <line x1="425" y1="488" x2="409" y2="356"/>
     </g>
 
     <%# Villes principales — points plus marqués, en encre %>
@@ -107,7 +148,7 @@
         <circle cx="<%= v[:x] %>" cy="<%= v[:y] %>" r="<%= v[:r].to_f * 0.45 %>" fill="#2a2418"/>
       <% end %>
       <%# Label Paris uniquement %>
-      <text x="343" y="196" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#2a2418">Paris</text>
+      <text x="332" y="178" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#2a2418">Paris</text>
     </g>
 
     <%# 30 points lumineux IA — accent orange %>
