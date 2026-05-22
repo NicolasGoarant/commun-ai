@@ -1,0 +1,68 @@
+<% content_for :title, "commun.ai — Observatoire de l'IA dans les collectivités locales" %>
+
+<section class="bg-white border-b border-stone-200">
+  <div class="container mx-auto px-5 py-16 lg:py-20 text-center">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 max-w-4xl mx-auto">
+      L'observatoire des projets d'IA<br>
+      dans les <span class="text-orange-600">collectivités locales</span>
+    </h1>
+    <p class="mt-6 text-lg text-stone-600 max-w-2xl mx-auto">
+      Cartographier, documenter et rendre lisible ce que les communes, départements et régions
+      font réellement avec l'intelligence artificielle.
+    </p>
+
+    <div class="mt-10 grid grid-cols-3 gap-6 max-w-2xl mx-auto">
+      <div class="text-center">
+        <div class="text-4xl font-bold text-orange-600"><%= @nombre_projets %></div>
+        <div class="mt-1 text-sm uppercase tracking-wider text-stone-500">Projets recensés</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-orange-600"><%= @nombre_collectivites %></div>
+        <div class="mt-1 text-sm uppercase tracking-wider text-stone-500">Collectivités</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-orange-600"><%= Projet::DOMAINES.size %></div>
+        <div class="mt-1 text-sm uppercase tracking-wider text-stone-500">Domaines</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container mx-auto px-5 py-12">
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <h2 class="text-2xl font-bold text-stone-900">Carte interactive</h2>
+      <p class="text-stone-600 text-sm mt-1">Chaque point = un projet documenté. Cliquez pour la fiche.</p>
+    </div>
+    <%= link_to "Voir la liste →", projets_path, class: "text-sm font-medium text-orange-600 hover:text-orange-700" %>
+  </div>
+
+  <div class="rounded-lg overflow-hidden border border-stone-200 shadow-sm bg-white"
+       data-controller="carte"
+       data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>">
+    <div data-carte-target="map" style="height: 600px;" class="w-full"></div>
+  </div>
+</section>
+
+<section class="container mx-auto px-5 py-12">
+  <div class="flex items-end justify-between mb-6">
+    <h2 class="text-2xl font-bold text-stone-900">Derniers projets ajoutés</h2>
+    <%= link_to "Tous les projets →", projets_path, class: "text-sm font-medium text-orange-600 hover:text-orange-700" %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <% @derniers_projets.each do |projet| %>
+      <%= link_to projet_path(projet), class: "block bg-white rounded-lg border border-stone-200 p-6 hover:border-orange-500 hover:shadow-md transition" do %>
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded text-white"
+              style="background-color: <%= projet.couleur_domaine %>;">
+          <%= projet.domaine %>
+        </span>
+        <h3 class="mt-3 text-lg font-bold text-stone-900 leading-snug"><%= projet.titre %></h3>
+        <p class="mt-1 text-sm text-stone-500"><%= projet.collectivite %> — <%= projet.type_collectivite %></p>
+        <% if projet.description_courte.present? %>
+          <p class="mt-3 text-sm text-stone-600 line-clamp-3"><%= projet.description_courte %></p>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+<% content_for :title, "Newsletter — commun.ai" %>
+
+<section class="container mx-auto px-5 py-16 max-w-2xl">
+  <h1 class="text-4xl font-bold text-stone-900 tracking-tight">Newsletter mensuelle</h1>
+  <p class="mt-4 text-lg text-stone-600">
+    Une fois par mois, les nouveaux projets recensés, les tendances par domaine,
+    et un cas d'étude détaillé.
+  </p>
+
+  <form class="mt-10 bg-white border border-stone-200 rounded-lg p-6"
+        onsubmit="event.preventDefault(); alert('Merci ! Inscription à venir, formulaire de démo.');">
+    <label for="email" class="block text-sm font-semibold text-stone-900 mb-2">Votre adresse e-mail</label>
+    <div class="flex gap-3">
+      <input type="email" id="email" name="email" required
+             placeholder="prenom.nom@collectivite.fr"
+             class="flex-1 px-4 py-2 border border-stone-300 rounded-md focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600">
+      <button type="submit"
+              class="px-5 py-2 bg-orange-600 text-white font-medium rounded-md hover:bg-orange-700 transition">
+        S'inscrire
+      </button>
+    </div>
+    <p class="mt-3 text-xs text-stone-500">
+      Pas de spam, désinscription en un clic. Données conservées uniquement pour l'envoi.
+    </p>
+  </form>
+</section>
