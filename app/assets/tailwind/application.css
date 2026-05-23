@@ -28,13 +28,3 @@ h1, h2, h3, h4, .font-serif {
 
 .text-balance { text-wrap: balance; }
 .text-pretty { text-wrap: pretty; }
-
-@keyframes pulse-projet {
-  0%, 100% { opacity: 0.5; r: 0.4; }
-  50%      { opacity: 1;   r: 0.9; }
-}
-.projet-dot { animation: pulse-projet 4s ease-in-out infinite; transform-origin: center; }
-.projet-dot:nth-child(2n) { animation-delay: 0.5s; }
-.projet-dot:nth-child(3n) { animation-delay: 1.2s; }
-.projet-dot:nth-child(5n) { animation-delay: 2s; }
-.projet-dot:nth-child(7n) { animation-delay: 2.7s; }
