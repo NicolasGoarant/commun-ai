@@ -161,18 +161,25 @@
 
   <div class="grid md:grid-cols-3 gap-8">
     <% @derniers_projets.each_with_index do |projet, i| %>
-      <article class="border-t-2 pt-4" style="border-color: <%= projet.couleur_domaine %>;">
-        <span class="font-sans text-xs uppercase tracking-widest text-ink-soft">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
-        <h3 class="font-serif text-xl text-ink leading-tight mt-2" style="font-weight: 500;">
-          <%= link_to projet.titre, projet_path(projet), class: "hover:text-accent" %>
-        </h3>
-        <p class="font-serif italic text-ink-soft text-sm mt-1"><%= projet.collectivite %></p>
-        <% if projet.description_courte.present? %>
-          <p class="font-sans text-sm text-ink leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
-        <% end %>
-        <% if projet.impact_chiffre.present? %>
-          <p class="font-serif italic text-xs text-accent mt-3">« <%= projet.impact_chiffre %> »</p>
-        <% end %>
+      <% couleur = projet.couleur_domaine %>
+      <% emoji = Projet::DOMAINES_EMOJIS[projet.domaine] || "📍" %>
+      <article class="border border-rule/40 rounded-lg overflow-hidden bg-white/40 hover:shadow-md transition" style="border-top: 2px solid <%= couleur %>;">
+        <div class="flex items-center justify-center h-[180px]" style="background-color: <%= couleur %>15;">
+          <span class="text-6xl" style="filter: drop-shadow(0 2px 4px <%= couleur %>30);" aria-hidden="true"><%= emoji %></span>
+        </div>
+        <div class="p-5">
+          <span class="font-sans text-xs uppercase tracking-widest text-ink-soft">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
+          <h3 class="font-serif text-xl text-ink leading-tight mt-2" style="font-weight: 500;">
+            <%= link_to projet.titre, projet_path(projet), class: "hover:text-accent" %>
+          </h3>
+          <p class="font-serif italic text-ink-soft text-sm mt-1"><%= projet.collectivite %></p>
+          <% if projet.description_courte.present? %>
+            <p class="font-sans text-sm text-ink leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
+          <% end %>
+          <% if projet.impact_chiffre.present? %>
+            <p class="font-serif italic text-xs text-accent mt-3">« <%= projet.impact_chiffre %> »</p>
+          <% end %>
+        </div>
       </article>
     <% end %>
   </div>

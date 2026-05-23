@@ -62,6 +62,26 @@ class Projet < ApplicationRecord
     "à vérifier"
   ].freeze
 
+  DOMAINES_EMOJIS = {
+    "Eau"                   => "🚰",
+    "Déchets"               => "♻️",
+    "Voirie"                => "🛣️",
+    "Énergie"               => "⚡",
+    "Mobilité"              => "🚌",
+    "Sécurité/Risques"      => "🛡️",
+    "Environnement"         => "🌿",
+    "Restauration scolaire" => "🍽️",
+    "Relation usagers"      => "👥",
+    "RH/Administration"     => "💼",
+    "Finances"              => "🧮",
+    "Urbanisme"             => "🏛️",
+    "Acculturation interne" => "🎓",
+    "Formation"             => "📖",
+    "Stratégie globale"     => "🧭",
+    "Gouvernance"           => "⚖️",
+    "Multiple"              => "🗂️"
+  }.freeze
+
   DOMAINES_COULEURS = {
     "Eau"                   => "#0ea5e9",
     "Déchets"               => "#65a30d",
