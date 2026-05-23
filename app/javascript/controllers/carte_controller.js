@@ -57,18 +57,40 @@ export default class extends Controller {
       if (!window.L.markerClusterGroup) {
         await loadScript(MARKERCLUSTER_JS_URL)
       }
+      this.markers = []
       this.initMap()
       await this.loadMarkers()
+      this.filtreHandler = (event) => this.filterByDomaine(event.detail.domaine)
+      document.addEventListener("filtre:change", this.filtreHandler)
     } catch (err) {
       console.error("[carte] échec d'initialisation :", err)
     }
   }
 
   disconnect() {
+    if (this.filtreHandler) {
+      document.removeEventListener("filtre:change", this.filtreHandler)
+    }
     if (this.map) {
       this.map.remove()
       this.map = null
     }
+  }
+
+  filterByDomaine(domaine) {
+    if (!this.cluster) return
+    this.markers.forEach(({ marker, projet }) => {
+      const correspond = !domaine || projet.domaine === domaine
+      if (correspond) {
+        if (!this.cluster.hasLayer(marker)) {
+          this.cluster.addLayer(marker)
+        }
+      } else {
+        if (this.cluster.hasLayer(marker)) {
+          this.cluster.removeLayer(marker)
+        }
+      }
+    })
   }
 
   initMap() {
@@ -109,6 +131,7 @@ export default class extends Controller {
       const marker = L.marker([projet.latitude, projet.longitude], { icon: icon })
       marker.bindPopup(this.popupHtml(projet, color), { maxWidth: 300 })
       this.cluster.addLayer(marker)
+      this.markers.push({ marker, projet })
     })
 
     this.addLegend(Array.from(domainesPresents).sort())
