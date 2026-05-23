@@ -74,8 +74,9 @@ export default class extends Controller {
   initMap() {
     const L = window.L
     this.map = L.map(this.mapTarget, {
-      center: [46.8, 2.5],
-      zoom: 6,
+      center: [46.8, 2.3],
+      zoom: 5.5,
+      zoomSnap: 0.5,
       scrollWheelZoom: true
     })
 
