@@ -28,14 +28,14 @@
   <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
     <%= @projet.titre %>
   </h1>
-  <p class="mt-3 text-lg text-ink-soft">
-    <strong class="font-medium text-ink"><%= @projet.collectivite %></strong>
+  <p class="mt-3 text-lg text-ink font-medium leading-relaxed">
+    <strong class="font-semibold text-ink"><%= @projet.collectivite %></strong>
     <% if @projet.region.present? %>· <%= @projet.region %><% end %>
     <% if @projet.departement.present? %>· <%= @projet.departement %><% end %>
   </p>
 
   <% if @projet.description_courte.present? %>
-    <p class="mt-6 text-ink text-lg leading-relaxed">
+    <p class="mt-6 text-ink text-lg font-medium leading-relaxed">
       <%= @projet.description_courte %>
     </p>
   <% end %>
