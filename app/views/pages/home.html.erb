@@ -1,44 +1,61 @@
 <% content_for :title, "commun.ai — Observatoire de l'IA dans les collectivités locales" %>
 <% mois_fr = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] %>
 
-<section class="relative w-full h-[75vh] min-h-[600px] max-h-[750px] overflow-hidden">
-  <%= image_tag "hero/hero-mairie.jpg", alt: "Mairie de Vaux-en-Beaujolais", class: "absolute inset-0 w-full h-full object-cover object-[center_30%]" %>
+<section class="bg-bg border-b border-rule">
+  <div class="max-w-7xl mx-auto px-6 py-12 lg:py-16">
 
-  <div class="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/55 to-ink/25"></div>
-  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/65"></div>
+    <div class="max-w-4xl mb-10 lg:mb-12">
+      <p class="font-mono text-sm uppercase tracking-wider text-republic mb-4">— Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —</p>
 
-  <div class="relative z-10 max-w-7xl mx-auto px-6 h-full flex flex-col justify-center">
-    <span class="font-serif italic text-parchment/85 text-base tracking-wider">— Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —</span>
+      <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-ink text-balance">
+        L'observatoire des projets d'IA<br>
+        dans les <span class="text-accent">collectivités locales</span><br>
+        françaises.
+      </h1>
 
-    <h1 class="font-serif font-light text-4xl md:text-6xl lg:text-7xl leading-[1.05] text-parchment text-balance max-w-3xl mt-4">
-      L'observatoire des projets d'IA<br>
-      dans les <em class="italic text-accent-glow">collectivités locales</em><br>
-      <span class="font-light">françaises.</span>
-    </h1>
+      <p class="font-sans text-lg md:text-xl text-ink-soft mt-6 max-w-2xl leading-relaxed">
+        Cartographier, documenter et rendre lisible ce que les communes, départements et régions font réellement avec l'intelligence artificielle.
+      </p>
 
-    <p class="font-sans text-parchment/90 text-lg md:text-xl max-w-2xl mt-8 leading-relaxed">
-      Cartographier, documenter et rendre lisible ce que les communes, départements et régions font réellement avec l'intelligence artificielle.
-    </p>
-
-    <div class="w-24 h-px bg-accent-glow/60 mt-8"></div>
-
-    <p class="font-serif italic text-parchment/80 text-lg md:text-xl mt-6">« Une France douce, à l'heure de la modernité. »</p>
-
-    <div class="mt-10 max-w-xl">
-      <p class="font-sans text-parchment/85 text-base mb-3">Recevez l'édition mensuelle, le 1<sup>er</sup> de chaque mois.</p>
-      <form class="flex flex-col sm:flex-row gap-2" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
-        <input type="email" placeholder="votre@email.fr" required
-               class="flex-1 px-4 py-3 rounded-md bg-parchment/95 border border-parchment text-ink placeholder-ink-soft text-base focus:outline-none focus:ring-2 focus:ring-accent-glow font-sans">
-        <button type="submit"
-                class="px-6 py-3 bg-accent hover:bg-accent-glow text-white font-medium text-base rounded-md transition font-sans whitespace-nowrap">
-          S'abonner
-        </button>
-      </form>
-      <p class="font-sans text-parchment/65 text-sm mt-3">Pas de spam. Désinscription en un clic.</p>
+      <div class="mt-8 max-w-xl">
+        <form class="flex flex-col sm:flex-row gap-3" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
+          <input type="email" placeholder="votre@email.fr" required
+                 class="flex-1 px-4 py-3 rounded-md bg-white border border-rule-strong text-ink placeholder-ink-faint text-base focus:outline-none focus:ring-2 focus:ring-accent font-sans">
+          <button type="submit"
+                  class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium text-base rounded-md transition font-sans whitespace-nowrap">
+            Recevoir la lettre
+          </button>
+        </form>
+        <p class="font-sans text-sm text-ink-faint mt-2">Une édition par mois. Désinscription en un clic.</p>
+      </div>
     </div>
-  </div>
 
-  <p class="absolute bottom-4 right-4 z-15 font-serif italic text-parchment/55 text-sm">Mairie de Vaux-en-Beaujolais, dit Clochemerle. Photo Wikimedia Commons (CC BY-SA).</p>
+    <div class="grid lg:grid-cols-5 gap-6 lg:gap-8">
+
+      <div class="lg:col-span-2 relative rounded-lg overflow-hidden border border-rule-strong" style="min-height: 400px;">
+        <%= image_tag "hero/hero-mairie.jpg", alt: "Mairie de Vaux-en-Beaujolais",
+            class: "absolute inset-0 w-full h-full object-cover object-[center_30%]" %>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"></div>
+        <p class="absolute bottom-3 left-4 right-4 font-mono text-xs text-white/85 tracking-wide">
+          MAIRIE DE VAUX-EN-BEAUJOLAIS — DIT CLOCHEMERLE
+        </p>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col">
+        <div class="flex items-baseline justify-between mb-3">
+          <p class="font-mono text-sm uppercase tracking-wider text-ink-soft">Carte des <%= @nombre_projets %> projets</p>
+          <%= link_to "Voir la liste →", projets_path, class: "font-sans text-sm font-medium text-republic hover:text-republic-light" %>
+        </div>
+        <div data-controller="carte"
+             data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>"
+             class="flex-1 bg-white rounded-lg border border-rule-strong overflow-hidden"
+             style="min-height: 400px;">
+          <div data-carte-target="map" class="h-full w-full" style="min-height: 400px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <section class="bg-parchment py-20">
@@ -82,26 +99,6 @@
   <p class="font-sans text-base leading-relaxed text-ink-soft mt-4 text-pretty">
     Chaque mois, une lettre fait le point sur les nouveaux projets repérés et les enseignements du terrain.
   </p>
-</section>
-
-<section class="bg-parchment-light py-20">
-  <div class="max-w-6xl mx-auto px-6">
-    <div class="mb-8">
-      <h2 class="font-serif italic text-2xl text-ink" style="font-weight: 400;">La carte des <%= @nombre_projets %> projets</h2>
-      <p class="font-sans text-sm text-ink-soft uppercase tracking-widest mt-1">Mise à jour mensuelle</p>
-      <div class="w-16 h-px bg-rule my-6"></div>
-    </div>
-
-    <div class="rounded-lg overflow-hidden border-2 border-rule shadow-xl bg-white"
-         data-controller="carte"
-         data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>">
-      <div data-carte-target="map" style="height: 600px;" class="w-full"></div>
-    </div>
-
-    <p class="font-serif italic text-ink-soft text-sm text-center mt-4">
-      Cliquez un point pour ouvrir la fiche. Les clusters regroupent les projets proches.
-    </p>
-  </div>
 </section>
 
 <section class="max-w-5xl mx-auto px-6 py-20">
