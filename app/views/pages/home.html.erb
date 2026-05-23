@@ -2,16 +2,15 @@
 <% mois_fr = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] %>
 
 <section class="bg-bg border-b border-rule">
-  <div class="max-w-[1600px] mx-auto px-6 py-10 lg:py-14">
+  <div class="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
-    <div class="grid lg:grid-cols-10 gap-8 lg:gap-12 items-start">
-
-      <div class="lg:col-span-4">
+      <div>
         <p class="font-mono text-sm uppercase tracking-widest text-accent mb-5">
           — Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —
         </p>
 
-        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-5xl xl:text-6xl leading-[1.1] text-ink text-balance">
+        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-ink text-balance">
           L'observatoire des projets d'IA dans les
           <span class="text-republic">collectivités locales</span>
           françaises.
@@ -21,21 +20,7 @@
           Une cartographie indépendante. Sources citées, fiabilité indiquée, sans jargon.
         </p>
 
-        <div class="mt-8">
-          <form class="flex flex-col gap-3" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
-            <input type="email" placeholder="votre@email.fr" required
-                   class="w-full px-4 py-3 rounded-md bg-white border border-rule-strong text-ink placeholder-ink-faint text-base focus:outline-none focus:ring-2 focus:ring-accent font-sans">
-            <button type="submit"
-                    class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium text-base rounded-md transition font-sans">
-              Recevoir la lettre mensuelle
-            </button>
-          </form>
-          <p class="font-sans text-sm text-ink-soft mt-3">
-            Une édition par mois. Désinscription en un clic.
-          </p>
-        </div>
-
-        <div class="mt-10 pt-6 border-t border-rule grid grid-cols-3 gap-4">
+        <div class="mt-10 pt-6 border-t border-rule grid grid-cols-3 gap-4 max-w-md">
           <div>
             <p class="font-display font-bold text-3xl text-republic" data-controller="counter" data-counter-target-value="<%= @nombre_projets %>">0</p>
             <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-1">Projets</p>
@@ -51,58 +36,27 @@
         </div>
       </div>
 
-      <div class="lg:col-span-6">
+      <div class="relative">
+        <div class="relative aspect-[4/3] rounded-lg overflow-hidden shadow-xl">
+          <%= image_tag "hero/hero-mairie.jpg", alt: "Mairie de village français",
+              class: "absolute inset-0 w-full h-full object-cover object-[center_30%]" %>
 
-        <div class="flex items-center justify-between mb-4">
-          <p class="font-mono text-sm uppercase tracking-widest text-ink-soft">
-            Carte interactive
-          </p>
-          <div class="flex items-center gap-2">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
-            </span>
-            <span class="font-mono text-sm uppercase tracking-wider text-accent">Veille active</span>
+          <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/85 to-transparent"></div>
+
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-accent-glow mb-2">
+              — Photo —
+            </p>
+            <p class="font-display text-lg text-white font-medium leading-tight">
+              Mairie de village français
+            </p>
+            <p class="font-sans text-sm text-white/85 mt-1">
+              Vaux-en-Beaujolais · Wikimedia Commons
+            </p>
           </div>
         </div>
 
-        <div data-controller="filtres" class="mb-4">
-          <div class="flex flex-wrap gap-2">
-            <button type="button"
-                    data-action="click->filtres#filtrerTout"
-                    data-filtres-target="boutonTous"
-                    class="inline-flex items-center gap-2 px-3 py-2 rounded-full border-2 border-ink bg-ink text-white text-sm font-medium font-sans transition hover:bg-ink/90">
-              <span>Tous</span>
-              <span class="font-mono text-xs"><%= @nombre_projets %></span>
-            </button>
-
-            <% @domaines_stats.each do |nom_domaine, count| %>
-              <% couleur = Projet::DOMAINES_COULEURS[nom_domaine] || "#6b7280" %>
-              <button type="button"
-                      data-action="click->filtres#filtrerDomaine"
-                      data-filtres-target="bouton"
-                      data-domaine="<%= nom_domaine %>"
-                      data-couleur="<%= couleur %>"
-                      class="inline-flex items-center gap-2 px-3 py-2 rounded-full border-2 bg-white text-ink text-sm font-medium font-sans transition hover:shadow-sm"
-                      style="border-color: <%= couleur %>40;">
-                <span class="w-2 h-2 rounded-full" style="background-color: <%= couleur %>"></span>
-                <span><%= nom_domaine %></span>
-                <span class="font-mono text-xs text-ink-soft"><%= count %></span>
-              </button>
-            <% end %>
-          </div>
-        </div>
-
-        <div data-controller="carte"
-             data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>"
-             class="bg-white rounded-lg border border-rule-strong overflow-hidden shadow-sm"
-             style="height: 600px;">
-          <div data-carte-target="map" class="h-full w-full"></div>
-        </div>
-
-        <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-3 text-right">
-          Dernière mise à jour : <%= Date.current.strftime('%d %B %Y') %>
-        </p>
+        <div class="hidden lg:block absolute -bottom-4 -right-4 w-24 h-24 border-2 border-accent rounded-lg -z-10"></div>
       </div>
     </div>
   </div>
