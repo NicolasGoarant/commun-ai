@@ -171,3 +171,19 @@ h1, h2, h3, h4, .font-display {
   background: linear-gradient(180deg, transparent 60%, #FFD600 60%);
   padding: 0 2px;
 }
+
+/* ─── Ombre photo/carte hero, adaptée en mobile ─── */
+.shadow-lichen-photo {
+  box-shadow: 8px 8px 0 #1A1410;
+}
+
+/* Réduction des ombres décalées sur mobile pour éviter overflow */
+@media (max-width: 640px) {
+  .btn-primary,
+  .btn-republic { box-shadow: 3px 3px 0 #1A1410 !important; }
+  .btn-primary:hover,
+  .btn-republic:hover { box-shadow: 4px 4px 0 #1A1410 !important; }
+  .project-card-shadow { box-shadow: 3px 3px 0 #1A1410 !important; }
+  .project-card-shadow:hover { box-shadow: 5px 5px 0 #1A1410 !important; }
+  .shadow-lichen-photo { box-shadow: 4px 4px 0 #1A1410; }
+}

@@ -24,7 +24,7 @@
 </svg>
 
 <section class="bg-cream border-b-2 border-ink">
-  <div class="max-w-7xl mx-auto px-6 py-12 lg:py-20">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 lg:py-20">
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
       <div>
@@ -32,7 +32,7 @@
           ● ÉDITION DE <%= mois_fr[Date.current.month - 1].upcase %> <%= Date.current.year %>
         </div>
 
-        <h1 class="font-display font-black text-5xl md:text-6xl lg:text-7xl leading-[0.95] text-ink uppercase tracking-tight">
+        <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] text-ink uppercase tracking-tight break-words text-balance">
           L'OBSERVATOIRE<br>
           <span class="text-persimmon">DE L'IA</span><br>
           DANS LES<br>
@@ -76,7 +76,7 @@
       </div>
 
       <div class="relative" data-controller="photo-reveal">
-        <div class="relative aspect-[4/3] overflow-hidden border-2 border-ink" style="box-shadow:8px 8px 0 #1A1410;">
+        <div class="relative aspect-[4/3] overflow-hidden border-2 border-ink shadow-lichen-photo">
 
           <%= image_tag "hero/hero-mairie.jpg", alt: "Mairie de village français",
               class: "absolute inset-0 w-full h-full object-cover object-[center_30%]",
@@ -115,7 +115,7 @@
 </section>
 
 <section id="carte" class="bg-cream-deep border-b-2 border-ink py-12 lg:py-16">
-  <div class="max-w-7xl mx-auto px-6">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
 
     <div class="flex items-end justify-between mb-8 flex-wrap gap-4">
       <div>
@@ -128,7 +128,7 @@
     </div>
 
     <div data-controller="filtres" class="mb-6">
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2 overflow-x-auto pb-2">
         <button type="button"
                 data-action="click->filtres#filtrerTout"
                 data-filtres-target="boutonTous"
@@ -155,8 +155,8 @@
 
     <div data-controller="carte"
          data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>"
-         class="bg-white border-2 border-ink overflow-hidden"
-         style="height: 700px; box-shadow: 8px 8px 0 #1A1410;">
+         class="bg-white border-2 border-ink overflow-hidden shadow-lichen-photo"
+         style="height: 700px;">
       <div data-carte-target="map" class="h-full w-full"></div>
     </div>
 
@@ -168,7 +168,7 @@
 </section>
 
 <section id="pitch-newsletter" class="bg-cream py-16 lg:py-24 scroll-mt-24">
-  <div class="max-w-6xl mx-auto px-6">
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
 
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-12">
 
@@ -185,7 +185,7 @@
       </div>
 
       <div class="lg:col-span-7">
-        <div class="bg-white border-2 border-ink" style="box-shadow:8px 8px 0 #1A1410;">
+        <div class="bg-white border-2 border-ink shadow-lichen-photo">
 
           <div class="bg-ink text-cream px-6 py-4 flex items-center justify-between border-b-2 border-ink">
             <span class="tag-uppercase">SOMMAIRE PRÉVISIONNEL</span>
