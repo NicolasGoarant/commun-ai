@@ -1,0 +1,28 @@
+<% content_for :title, "Inscription confirmée — commun.ai" %>
+
+<section class="max-w-2xl mx-auto px-4 md:px-6 py-20 lg:py-28">
+  <p class="tag-uppercase text-persimmon mb-4" style="font-family:'JetBrains Mono', monospace;">
+    ● ABONNEMENT CONFIRMÉ
+  </p>
+
+  <h1 class="font-display font-black text-4xl md:text-5xl text-ink uppercase leading-[0.95] mb-6">
+    Inscription confirmée.<br>
+    <span class="text-persimmon">À très vite</span> dans ta boîte.
+  </h1>
+
+  <p class="font-body text-lg text-ink leading-relaxed mb-3">
+    Tu recevras la prochaine édition de la lettre mensuelle commun.ai le 1<sup>er</sup> du mois.
+  </p>
+
+  <p class="font-body text-base text-earth leading-relaxed mb-10">
+    Au sommaire : les nouveaux projets repérés, les tendances par domaine, et un cas d'étude détaillé.
+    Gratuit, et désinscription en un clic.
+  </p>
+
+  <div class="flex flex-col sm:flex-row gap-4">
+    <%= link_to "VOIR LA CARTE", root_path, class: "btn-primary",
+          style: "font-family:'JetBrains Mono', monospace;" %>
+    <%= link_to "LES PROJETS", projets_path,
+          class: "tag-uppercase px-6 py-4 text-ink border-2 border-ink hover:bg-ink hover:text-cream transition inline-flex items-center" %>
+  </div>
+</section>

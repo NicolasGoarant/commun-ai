@@ -7,6 +7,8 @@ Rails.application.routes.draw do
   root "pages#home"
   get "a-propos", to: "pages#a_propos", as: :a_propos
   get "newsletter", to: "pages#newsletter", as: :newsletter
+  post "newsletter/subscribe", to: "newsletter#subscribe", as: :newsletter_subscribe
+  get  "newsletter/confirmee", to: "newsletter#confirmee", as: :newsletter_confirmee
 
   resources :projets, only: [:index, :show], param: :slug
 

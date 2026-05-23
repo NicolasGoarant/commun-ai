@@ -1,0 +1,12 @@
+<div class="bg-white border-2 border-ink p-6" style="box-shadow:4px 4px 0 #1A1410;">
+  <p class="tag-uppercase text-persimmon mb-2" style="font-family:'JetBrains Mono', monospace;">
+    ● ÇA N'A PAS MARCHÉ
+  </p>
+  <p class="font-display font-bold text-xl text-ink uppercase leading-tight mb-3">
+    <%= message %>
+  </p>
+  <%= link_to "Réessayer", newsletter_path,
+        class: "btn-primary mt-2",
+        data: { turbo_frame: "_top" },
+        style: "font-family:'JetBrains Mono', monospace;" %>
+</div>

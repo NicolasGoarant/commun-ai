@@ -235,16 +235,7 @@
             </ul>
 
             <div class="mt-8 pt-6 border-t-2 border-ink">
-              <label class="label-field">VOTRE EMAIL</label>
-              <form class="flex flex-col sm:flex-row gap-3" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
-                <input type="email" placeholder="votre@email.fr" required class="input-field">
-                <button type="submit" class="btn-primary whitespace-nowrap">
-                  RECEVOIR L'ÉDITION
-                </button>
-              </form>
-              <p class="font-body text-sm text-earth mt-3">
-                Gratuit · Une édition par mois · Désinscription en un clic
-              </p>
+              <%= render "shared/newsletter_form", variant: :inline %>
             </div>
           </div>
         </div>

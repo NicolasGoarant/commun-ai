@@ -1,0 +1,9 @@
+<%= turbo_stream.replace "newsletter_form" do %>
+  <turbo-frame id="newsletter_form">
+    <% if @error_message %>
+      <%= render "newsletter/error", message: @error_message %>
+    <% else %>
+      <%= render "newsletter/success", email: @email %>
+    <% end %>
+  </turbo-frame>
+<% end %>

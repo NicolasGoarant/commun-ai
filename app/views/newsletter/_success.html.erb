@@ -1,0 +1,20 @@
+<div class="bg-white border-2 border-ink p-6" style="box-shadow:4px 4px 0 #1A1410;">
+  <p class="tag-uppercase text-persimmon mb-2" style="font-family:'JetBrains Mono', monospace;">
+    ● INSCRIPTION EN COURS
+  </p>
+  <p class="font-display font-bold text-xl text-ink uppercase leading-tight mb-3">
+    Vérifie ta boîte mail.
+  </p>
+  <p class="font-body text-base text-ink leading-relaxed">
+    On vient d'envoyer un lien de confirmation à
+    <% if email.present? %>
+      <strong class="font-mono-num"><%= email %></strong>.
+    <% else %>
+      ton adresse.
+    <% end %>
+    Clique dessus pour finaliser ton abonnement à la lettre mensuelle.
+  </p>
+  <p class="font-body text-sm text-earth mt-4">
+    Pas reçu ? Pense à regarder dans les spams ou réessaie dans quelques minutes.
+  </p>
+</div>

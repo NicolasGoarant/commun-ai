@@ -1,0 +1,40 @@
+<%#
+  Locals:
+    variant: :inline (compact, used on the homepage pitch card) ou :card (form encadré, page newsletter dédiée)
+%>
+<% variant = local_assigns.fetch(:variant, :inline) %>
+
+<turbo-frame id="newsletter_form">
+  <%= form_with url: newsletter_subscribe_path,
+                scope: :newsletter,
+                method: :post,
+                data: { turbo_frame: "newsletter_form" },
+                html: { class: variant == :card ? "bg-surface border-2 border-ink rounded-none p-6" : "" } do |f| %>
+
+    <% if variant == :card %>
+      <%= f.label :email, "Votre adresse e-mail",
+            class: "block font-display font-bold text-base text-ink uppercase tracking-wider mb-3" %>
+    <% else %>
+      <%= f.label :email, "Votre email",
+            class: "label-field" %>
+    <% end %>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <%= f.email_field :email,
+            required: true,
+            placeholder: "prenom.nom@collectivite.fr",
+            autocomplete: "email",
+            class: "input-field flex-1",
+            style: "font-family:'DM Sans', sans-serif;" %>
+
+      <%= f.submit "S'INSCRIRE",
+            class: "btn-primary whitespace-nowrap",
+            data: { disable_with: "Envoi…" },
+            style: "font-family:'JetBrains Mono', monospace;" %>
+    </div>
+
+    <p class="font-body text-sm text-earth mt-3">
+      Gratuit · Une édition par mois · Désinscription en un clic
+    </p>
+  <% end %>
+</turbo-frame>
