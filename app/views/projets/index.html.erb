@@ -61,22 +61,27 @@
         <% else %>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <% @projets.each do |projet| %>
-              <%= link_to projet_path(projet), class: "project-card project-card-shadow p-5" do %>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="tag-domain" style="background-color: <%= projet.couleur_domaine %>; color:#1A1410;">
-                    <%= projet.domaine %>
-                  </span>
-                  <% if projet.statut.present? %>
-                    <span class="tag-default">
-                      <%= projet.statut %>
+              <%= link_to projet_path(projet), class: "project-card project-card-shadow block" do %>
+                <div class="aspect-[8/5] overflow-hidden border-b-2 border-ink">
+                  <%= cover_card_for(projet) %>
+                </div>
+                <div class="p-5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="tag-domain" style="background-color: <%= projet.couleur_domaine %>; color:#1A1410;">
+                      <%= projet.domaine %>
                     </span>
+                    <% if projet.statut.present? %>
+                      <span class="tag-default">
+                        <%= projet.statut %>
+                      </span>
+                    <% end %>
+                  </div>
+                  <h3 class="mt-4 font-display font-black text-xl text-ink uppercase leading-tight"><%= projet.titre %></h3>
+                  <p class="mt-1 font-body text-base text-earth"><%= projet.collectivite %> — <%= projet.type_collectivite %></p>
+                  <% if projet.description_courte.present? %>
+                    <p class="mt-3 font-body text-base text-ink font-medium leading-relaxed line-clamp-3"><%= projet.description_courte %></p>
                   <% end %>
                 </div>
-                <h3 class="mt-4 font-display font-black text-xl text-ink uppercase leading-tight"><%= projet.titre %></h3>
-                <p class="mt-1 font-body text-base text-earth"><%= projet.collectivite %> — <%= projet.type_collectivite %></p>
-                <% if projet.description_courte.present? %>
-                  <p class="mt-3 font-body text-base text-ink font-medium leading-relaxed line-clamp-3"><%= projet.description_courte %></p>
-                <% end %>
               <% end %>
             <% end %>
           </div>
