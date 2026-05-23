@@ -25,7 +25,7 @@
     <% end %>
   </div>
 
-  <h1 class="text-3xl md:text-4xl font-bold text-stone-900 tracking-tight leading-tight">
+  <h1 class="text-3xl md:text-4xl font-bold text-ink tracking-tight leading-tight">
     <%= @projet.titre %>
   </h1>
   <p class="mt-3 text-lg text-stone-600">
@@ -41,9 +41,9 @@
   <% end %>
 
   <% if @projet.impact_chiffre.present? %>
-    <div class="mt-8 bg-orange-50 border-l-4 border-orange-600 p-5 rounded-r">
-      <div class="text-sm font-semibold uppercase tracking-wider text-orange-700 mb-1">Impact mesuré</div>
-      <div class="text-stone-900 font-medium text-lg"><%= @projet.impact_chiffre %></div>
+    <div class="mt-8 bg-republic/10 border-l-4 border-republic p-5 rounded-r">
+      <div class="text-sm font-semibold uppercase tracking-wider text-republic mb-1">Impact mesuré</div>
+      <div class="text-ink font-medium text-lg"><%= @projet.impact_chiffre %></div>
     </div>
   <% end %>
 
