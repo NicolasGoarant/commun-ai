@@ -1,6 +1,28 @@
 <% content_for :title, "commun.ai — Observatoire de l'IA dans les collectivités locales" %>
 <% mois_fr = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] %>
 
+<!-- Filtre SVG wave (déformation onde liquide périodique) -->
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+  <defs>
+    <filter id="wave-distortion" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.012 0.025" numOctaves="2" seed="3" result="turbulence">
+        <animate attributeName="baseFrequency"
+                 dur="11s"
+                 values="0.012 0.025;0.012 0.025;0.025 0.04;0.012 0.025;0.012 0.025"
+                 keyTimes="0;0.4;0.5;0.6;1"
+                 repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="0" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale"
+                 dur="11s"
+                 values="0;0;15;0;0"
+                 keyTimes="0;0.4;0.5;0.6;1"
+                 repeatCount="indefinite"/>
+      </feDisplacementMap>
+    </filter>
+  </defs>
+</svg>
+
 <section class="bg-cream border-b-2 border-ink">
   <div class="max-w-7xl mx-auto px-6 py-12 lg:py-20">
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -57,7 +79,8 @@
         <div class="relative aspect-[4/3] overflow-hidden border-2 border-ink" style="box-shadow:8px 8px 0 #1A1410;">
 
           <%= image_tag "hero/hero-mairie.jpg", alt: "Mairie de village français",
-              class: "absolute inset-0 w-full h-full object-cover object-[center_30%]" %>
+              class: "absolute inset-0 w-full h-full object-cover object-[center_30%]",
+              style: "filter: url(#wave-distortion);" %>
 
           <div class="absolute inset-0 pointer-events-none mix-blend-screen trame-pulse">
             <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
