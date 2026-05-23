@@ -44,7 +44,7 @@
       </div>
     </div>
 
-    <header class="bg-surface border-b border-rule sticky top-0 z-30">
+    <header class="bg-surface border-b border-rule sticky top-0 z-30" data-controller="mobile-menu">
       <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <%= link_to root_path, class: "flex flex-col" do %>
           <span class="font-display font-bold text-2xl text-ink leading-none flex items-center">
@@ -59,12 +59,33 @@
             Observatoire · Édition mensuelle
           </span>
         <% end %>
-        <nav class="flex items-center gap-8 text-base font-medium text-ink-soft">
+
+        <nav class="hidden md:flex items-center gap-8 text-base font-medium text-ink-soft">
           <%= link_to "Carte", root_path, class: "hover:text-republic transition" %>
           <%= link_to "Projets", projets_path, class: "hover:text-republic transition" %>
           <%= link_to "À propos", a_propos_path, class: "hover:text-republic transition" %>
           <%= link_to "S'abonner", newsletter_path,
-              class: "bg-accent hover:bg-accent-hover text-white font-medium px-5 py-2 rounded-md text-base transition" %>
+              class: "bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2 rounded-md text-base transition" %>
+        </nav>
+
+        <button data-action="click->mobile-menu#toggle" class="md:hidden p-2 text-ink hover:text-accent" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div data-mobile-menu-target="panel" class="fixed inset-0 z-50 bg-ink text-white hidden flex-col p-6 md:hidden">
+        <button data-action="click->mobile-menu#toggle" class="self-end p-2" aria-label="Fermer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <nav class="flex flex-col gap-6 mt-12 text-2xl font-display font-medium">
+          <%= link_to "Carte", root_path, class: "hover:text-accent transition" %>
+          <%= link_to "Projets", projets_path, class: "hover:text-accent transition" %>
+          <%= link_to "À propos", a_propos_path, class: "hover:text-accent transition" %>
+          <%= link_to "S'abonner", newsletter_path, class: "mt-4 inline-block bg-accent text-white px-6 py-3 rounded-md font-sans text-lg" %>
         </nav>
       </div>
     </header>
