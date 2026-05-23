@@ -46,12 +46,19 @@
 
     <header class="bg-surface border-b border-rule sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <div>
-          <%= link_to root_path, class: "block font-display font-bold text-2xl text-ink leading-none" do %>
-            commun<span class="text-accent">.ai</span>
-          <% end %>
-          <p class="font-mono text-xs uppercase tracking-wider text-ink-faint mt-1 leading-none">Observatoire · édition mensuelle</p>
-        </div>
+        <%= link_to root_path, class: "flex flex-col" do %>
+          <span class="font-display font-bold text-2xl text-ink leading-none flex items-center">
+            commun<span class="relative inline-flex items-center mx-0.5">
+              <span class="relative flex h-1.5 w-1.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent"></span>
+              </span>
+            </span><span class="text-accent">ai</span>
+          </span>
+          <span class="font-mono text-xs uppercase tracking-wider text-ink-faint mt-1 leading-none">
+            Observatoire · Édition mensuelle
+          </span>
+        <% end %>
         <nav class="flex items-center gap-8 text-base font-medium text-ink-soft">
           <%= link_to "Carte", root_path, class: "hover:text-republic transition" %>
           <%= link_to "Projets", projets_path, class: "hover:text-republic transition" %>
