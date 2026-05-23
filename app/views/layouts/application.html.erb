@@ -42,9 +42,9 @@
           <%= link_to root_path, class: "block font-serif text-2xl text-ink leading-none", style: "font-weight: 600;" do %>
             commun<em class="italic text-accent">.ai</em>
           <% end %>
-          <p class="font-serif italic text-ink-soft text-xs mt-1 leading-none">Observatoire — édition mensuelle</p>
+          <p class="font-serif italic text-ink-soft text-sm mt-1 leading-none">Observatoire — édition mensuelle</p>
         </div>
-        <nav class="flex items-center gap-8 text-xs uppercase tracking-wider text-ink-soft">
+        <nav class="flex items-center gap-8 text-sm uppercase tracking-wider text-ink-soft">
           <%= link_to "Carte", root_path, class: "hover:text-ink" %>
           <%= link_to "Projets", projets_path, class: "hover:text-ink" %>
           <%= link_to "À propos", a_propos_path, class: "hover:text-ink" %>
@@ -80,7 +80,7 @@
           <h3 class="font-serif italic text-parchment text-lg mb-4" style="font-weight: 400;">Rester informé</h3>
           <p class="text-sm text-rule mb-4 leading-relaxed">Une lettre mensuelle sur l'IA dans le service public local.</p>
           <%= link_to newsletter_path,
-              class: "inline-block border border-parchment text-parchment px-5 py-2 text-xs uppercase tracking-wider hover:bg-parchment hover:text-ink transition" do %>
+              class: "inline-block border border-parchment text-parchment px-5 py-2 text-sm uppercase tracking-wider hover:bg-parchment hover:text-ink transition" do %>
             S'abonner
           <% end %>
         </div>
@@ -92,7 +92,7 @@
 
       <div class="border-t border-ink-soft/40">
         <div class="max-w-6xl mx-auto px-6 py-5 text-center">
-          <p class="text-xs text-rule">© <%= Date.current.year %> commun.ai — données ouvertes, sources citées.</p>
+          <p class="text-sm text-rule">© <%= Date.current.year %> commun.ai — données ouvertes, sources citées.</p>
           <p class="font-serif italic text-ink-soft text-sm mt-2">Publication indépendante. Sources citées, données ouvertes.</p>
         </div>
       </div>

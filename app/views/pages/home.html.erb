@@ -43,7 +43,7 @@
 
 <section class="bg-parchment py-20">
   <div class="max-w-6xl mx-auto px-6">
-    <p class="font-sans uppercase tracking-widest text-xs text-ink-soft">Panorama</p>
+    <p class="font-sans uppercase tracking-wider text-sm text-ink-soft">Panorama</p>
     <h2 class="font-serif text-4xl font-light italic text-republic mt-2">Les territoires de l'IA en France</h2>
     <div class="w-16 h-px bg-rule mt-4 mb-6"></div>
     <p class="font-serif text-lg text-ink-soft leading-relaxed max-w-2xl">
@@ -59,7 +59,7 @@
             <span class="font-serif text-2xl font-light" style="color: <%= couleur %>"><%= count %></span>
           </div>
           <p class="font-sans text-sm font-medium text-ink mt-3 group-hover:text-accent transition"><%= nom_domaine %></p>
-          <p class="font-serif italic text-xs text-ink-soft mt-1"><%= 'projet'.pluralize(count) %></p>
+          <p class="font-serif italic text-sm text-ink-soft mt-1"><%= 'projet'.pluralize(count) %></p>
         <% end %>
       <% end %>
     </div>
@@ -68,7 +68,7 @@
 
 <section class="max-w-3xl mx-auto px-6 py-16">
   <h2 class="font-serif text-3xl italic text-center text-republic" style="font-weight: 300;">« L'IA gagne les territoires »</h2>
-  <p class="font-sans text-xs uppercase tracking-widest text-ink-soft mt-2 text-center">Constat — mai 2026</p>
+  <p class="font-sans text-sm uppercase tracking-wider text-ink-soft mt-2 text-center">Constat — mai 2026</p>
   <div class="w-12 h-px bg-rule my-8 mx-auto"></div>
 
   <p class="font-serif text-xl leading-relaxed text-ink text-pretty">
@@ -98,7 +98,7 @@
       <div data-carte-target="map" style="height: 600px;" class="w-full"></div>
     </div>
 
-    <p class="font-serif italic text-ink-soft text-xs text-center mt-4">
+    <p class="font-serif italic text-ink-soft text-sm text-center mt-4">
       Cliquez un point pour ouvrir la fiche. Les clusters regroupent les projets proches.
     </p>
   </div>
@@ -122,7 +122,7 @@
           <span class="text-6xl" style="filter: drop-shadow(0 2px 4px <%= couleur %>30);" aria-hidden="true"><%= emoji %></span>
         </div>
         <div class="p-5">
-          <span class="font-sans text-xs uppercase tracking-widest text-ink-soft">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
+          <span class="font-sans text-sm uppercase tracking-wider text-ink-soft">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
           <h3 class="font-serif text-xl text-ink leading-tight mt-2" style="font-weight: 500;">
             <%= link_to projet.titre, projet_path(projet), class: "hover:text-accent" %>
           </h3>
@@ -131,7 +131,7 @@
             <p class="font-sans text-sm text-ink leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
           <% end %>
           <% if projet.impact_chiffre.present? %>
-            <p class="font-serif italic text-xs text-republic mt-3">« <%= projet.impact_chiffre %> »</p>
+            <p class="font-serif italic text-sm text-republic mt-3">« <%= projet.impact_chiffre %> »</p>
           <% end %>
         </div>
       </article>
@@ -141,7 +141,7 @@
 
 <section class="bg-ink text-parchment py-20 px-6">
   <div class="max-w-2xl mx-auto text-center">
-    <p class="font-sans text-xs uppercase tracking-widest text-rule mb-4">— Recevez la lettre —</p>
+    <p class="font-sans text-sm uppercase tracking-wider text-rule mb-4">— Recevez la lettre —</p>
     <h2 class="font-serif text-4xl md:text-5xl leading-tight mb-4 text-balance" style="font-weight: 300;">
       Une publication mensuelle<br>
       <em class="italic text-accent-glow">indépendante.</em>

@@ -6,20 +6,20 @@
   </nav>
 
   <div class="flex items-center gap-2 flex-wrap mb-4">
-    <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded text-white"
+    <span class="inline-block text-sm font-semibold uppercase tracking-wider px-2 py-1 rounded text-white"
           style="background-color: <%= @projet.couleur_domaine %>;">
       <%= @projet.domaine %>
     </span>
-    <span class="inline-block text-xs font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+    <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
       <%= @projet.type_collectivite %>
     </span>
     <% if @projet.statut.present? %>
-      <span class="inline-block text-xs font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+      <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
         <%= @projet.statut %>
       </span>
     <% end %>
     <% if @projet.annee_lancement.present? %>
-      <span class="inline-block text-xs font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+      <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
         <%= @projet.annee_lancement %>
       </span>
     <% end %>
@@ -42,25 +42,25 @@
 
   <% if @projet.impact_chiffre.present? %>
     <div class="mt-8 bg-orange-50 border-l-4 border-orange-600 p-5 rounded-r">
-      <div class="text-xs font-semibold uppercase tracking-wider text-orange-700 mb-1">Impact mesuré</div>
+      <div class="text-sm font-semibold uppercase tracking-wider text-orange-700 mb-1">Impact mesuré</div>
       <div class="text-stone-900 font-medium text-lg"><%= @projet.impact_chiffre %></div>
     </div>
   <% end %>
 
   <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
     <div class="bg-white border border-stone-200 rounded-lg p-5">
-      <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Type d'IA</div>
+      <div class="text-sm font-semibold uppercase tracking-wider text-stone-500">Type d'IA</div>
       <div class="mt-1 text-stone-900 font-medium"><%= @projet.type_ia.presence || "À documenter" %></div>
     </div>
     <div class="bg-white border border-stone-200 rounded-lg p-5">
-      <div class="text-xs font-semibold uppercase tracking-wider text-stone-500">Prestataire</div>
+      <div class="text-sm font-semibold uppercase tracking-wider text-stone-500">Prestataire</div>
       <div class="mt-1 text-stone-900 font-medium"><%= @projet.prestataire.presence || "À documenter" %></div>
     </div>
   </div>
 
   <% if @projet.source_principale.present? || @projet.url_source.present? %>
     <div class="mt-10 pt-6 border-t border-stone-200">
-      <div class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Source</div>
+      <div class="text-sm font-semibold uppercase tracking-wider text-stone-500 mb-2">Source</div>
       <div class="flex items-center gap-3 flex-wrap">
         <% if @projet.url_source.present? %>
           <%= link_to @projet.source_principale.presence || @projet.url_source,
@@ -70,7 +70,7 @@
           <span class="text-stone-900 font-medium"><%= @projet.source_principale %></span>
         <% end %>
         <% if @projet.fiabilite.present? %>
-          <span class="text-xs px-2 py-1 rounded bg-stone-100 text-stone-700">Fiabilité : <%= @projet.fiabilite %></span>
+          <span class="text-sm px-2 py-1 rounded bg-stone-100 text-stone-700">Fiabilité : <%= @projet.fiabilite %></span>
         <% end %>
       </div>
     </div>

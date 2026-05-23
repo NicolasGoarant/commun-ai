@@ -55,12 +55,12 @@
           <% @projets.each do |projet| %>
             <%= link_to projet_path(projet), class: "block bg-white rounded-lg border border-stone-200 p-5 hover:border-orange-500 hover:shadow-md transition" do %>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="inline-block text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded text-white"
+                <span class="inline-block text-sm font-semibold uppercase tracking-wider px-2 py-1 rounded text-white"
                       style="background-color: <%= projet.couleur_domaine %>;">
                   <%= projet.domaine %>
                 </span>
                 <% if projet.statut.present? %>
-                  <span class="inline-block text-xs font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+                  <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
                     <%= projet.statut %>
                   </span>
                 <% end %>
