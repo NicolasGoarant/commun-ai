@@ -185,7 +185,7 @@
           </h3>
           <p class="font-sans text-base text-ink-soft mt-1"><%= projet.collectivite %></p>
           <% if projet.description_courte.present? %>
-            <p class="font-sans text-base text-ink leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
+            <p class="font-sans text-base text-ink font-medium leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
           <% end %>
           <% if projet.impact_chiffre.present? %>
             <p class="font-display font-medium text-base text-republic mt-3">« <%= projet.impact_chiffre %> »</p>
