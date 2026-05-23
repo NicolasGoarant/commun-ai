@@ -111,34 +111,44 @@
       <%= yield %>
     </main>
 
-    <footer class="bg-surface-alt text-ink-soft border-t border-rule">
-      <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
-        <div>
-          <div class="font-display font-bold text-2xl text-ink leading-none">commun<span class="text-accent">.ai</span></div>
-          <p class="mt-4 text-base text-ink-soft leading-relaxed">
-            Observatoire indépendant des projets d'intelligence artificielle dans les collectivités locales françaises.
-          </p>
-        </div>
-        <div>
-          <h3 class="font-display font-semibold text-base text-ink mb-4">Naviguer</h3>
-          <ul class="space-y-2 text-base">
-            <li><%= link_to "Carte interactive", root_path, class: "text-ink-soft hover:text-republic transition" %></li>
-            <li><%= link_to "Tous les projets", projets_path, class: "text-ink-soft hover:text-republic transition" %></li>
-            <li><%= link_to "À propos", a_propos_path, class: "text-ink-soft hover:text-republic transition" %></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="font-display font-semibold text-base text-ink mb-4">Rester informé</h3>
-          <p class="text-base text-ink-soft mb-4 leading-relaxed">Une lettre mensuelle sur l'IA dans le service public local.</p>
-          <%= link_to "S'abonner", newsletter_path,
-              class: "inline-block bg-accent hover:bg-accent-hover text-white font-medium px-5 py-2 rounded-md text-base transition" %>
-        </div>
-      </div>
+    <footer class="bg-ink text-cream py-12 border-t-2 border-ink">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-cream flex items-center justify-center">
+                <div class="w-2.5 h-2.5 rounded-full bg-persimmon"></div>
+              </div>
+              <span class="font-display font-black text-xl uppercase tracking-tight">COMMUN<span class="text-persimmon">.AI</span></span>
+            </div>
+            <p class="font-body text-sm text-cream/75 leading-relaxed">
+              Observatoire indépendant des projets d'intelligence artificielle dans les collectivités locales françaises.
+            </p>
+          </div>
 
-      <div class="border-t border-rule">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-2">
-          <p class="font-mono text-sm uppercase tracking-wider text-ink-faint">© <%= Date.current.year %> commun.ai · données ouvertes · sources citées</p>
-          <p class="font-mono text-sm uppercase tracking-wider text-ink-faint">Publication indépendante</p>
+          <div>
+            <p class="tag-uppercase text-solar mb-4">NAVIGUER</p>
+            <ul class="space-y-2">
+              <li><%= link_to "La carte interactive", root_path, class: "text-sm text-cream hover:text-persimmon transition" %></li>
+              <li><%= link_to "Tous les projets", projets_path, class: "text-sm text-cream hover:text-persimmon transition" %></li>
+              <li><%= link_to "À propos", a_propos_path, class: "text-sm text-cream hover:text-persimmon transition" %></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="tag-uppercase text-solar mb-4">RESTER INFORMÉ</p>
+            <p class="font-body text-sm text-cream/75 mb-4">
+              Une lettre mensuelle sur l'IA dans le service public local.
+            </p>
+            <a href="#pitch-newsletter" data-action="click->smooth-scroll#scrollTo" class="btn-primary" style="padding:10px 20px; font-size:13px;">
+              S'ABONNER
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-cream/20 mt-10 pt-6 flex items-center justify-between flex-wrap gap-2">
+          <p class="tag-uppercase text-cream/60">© <%= Date.current.year %> COMMUN.AI · DONNÉES OUVERTES · SOURCES CITÉES</p>
+          <p class="tag-uppercase text-cream/60">PUBLICATION INDÉPENDANTE</p>
         </div>
       </div>
     </footer>
