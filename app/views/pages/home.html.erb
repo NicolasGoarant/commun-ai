@@ -1,25 +1,16 @@
 <% content_for :title, "commun.ai — Observatoire de l'IA dans les collectivités locales" %>
 <% mois_fr = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] %>
 
-<section class="relative overflow-hidden border-b border-rule" style="min-height: 700px;">
-
-  <div class="absolute inset-0 z-0">
-    <%= image_tag "hero/hero-mairie.jpg", alt: "",
-        class: "absolute inset-0 w-full h-full object-cover object-[center_30%]",
-        style: "filter: grayscale(85%) brightness(1.1) contrast(0.9);" %>
-    <div class="absolute inset-0 bg-bg/85"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-bg/95 via-bg/70 to-bg/40"></div>
-  </div>
-
+<section class="relative bg-bg border-b border-rule" style="min-height: 640px;">
   <div class="relative z-10 max-w-7xl mx-auto px-6 py-12 lg:py-16">
     <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-      <div class="lg:col-span-5">
+      <div class="lg:col-span-7">
         <p class="font-mono text-sm uppercase tracking-wider text-accent mb-4">
           — Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —
         </p>
 
-        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-5xl xl:text-6xl leading-[1.1] text-ink text-balance">
+        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] text-ink text-balance">
           L'observatoire des projets d'IA dans les
           <span class="text-republic">collectivités locales</span>
           françaises.
@@ -34,7 +25,7 @@
             <input type="email" placeholder="votre@email.fr" required
                    class="flex-1 px-4 py-3 rounded-md bg-white border border-rule-strong text-ink placeholder-ink-faint text-base focus:outline-none focus:ring-2 focus:ring-accent font-sans">
             <button type="submit"
-                    class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium text-base rounded-md transition font-sans whitespace-nowrap">
+                    class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-semibold text-base rounded-md transition font-sans whitespace-nowrap">
               Recevoir la lettre
             </button>
           </form>
@@ -42,7 +33,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-5">
         <div class="flex items-center justify-between mb-3">
           <p class="font-mono text-sm uppercase tracking-wider text-ink-soft">
             Carte interactive · <%= @nombre_projets %> projets
@@ -52,15 +43,15 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
             </span>
-            <span class="font-mono text-xs uppercase tracking-wider text-accent">Veille active</span>
+            <span class="font-mono text-sm uppercase tracking-wider text-accent">Veille active</span>
           </div>
         </div>
 
         <div data-controller="carte"
              data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>"
              class="bg-white rounded-lg border border-rule-strong overflow-hidden shadow-sm"
-             style="height: 520px;">
-          <div data-carte-target="map" class="h-full w-full"></div>
+             style="min-height: 520px;">
+          <div data-carte-target="map" class="h-full w-full" style="min-height: 520px;"></div>
         </div>
 
         <p class="font-mono text-xs uppercase tracking-wider text-ink-soft mt-2 text-right">
