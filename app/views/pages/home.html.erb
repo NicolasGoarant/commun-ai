@@ -83,51 +83,51 @@
   </div>
 </section>
 
-<section class="max-w-3xl mx-auto px-6 py-16">
-  <h2 class="font-serif text-3xl italic text-center text-republic" style="font-weight: 300;">« L'IA gagne les territoires »</h2>
-  <p class="font-sans text-sm uppercase tracking-wider text-ink-soft mt-2 text-center">Constat — mai 2026</p>
-  <div class="w-12 h-px bg-rule my-8 mx-auto"></div>
+<section class="max-w-3xl mx-auto px-6 py-20">
+  <p class="font-mono text-sm uppercase tracking-wider text-republic text-center">Constat — <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %></p>
+  <h2 class="font-display font-bold text-3xl md:text-4xl text-center text-republic mt-3">L'IA gagne les territoires</h2>
+  <div class="w-16 h-1 bg-accent my-8 mx-auto"></div>
 
-  <p class="font-serif text-xl leading-relaxed text-ink text-pretty">
+  <p class="font-sans text-lg leading-relaxed text-ink text-pretty">
     Fin 2025, plus d'une collectivité française sur deux de plus de 3 500 habitants avait déjà testé un système d'IA. En 2026, on parle de plusieurs centaines de projets dispersés sur le territoire — souvent isolés, rarement documentés, parfois abandonnés.
   </p>
 
-  <p class="font-sans text-base leading-relaxed text-ink-soft mt-6 text-pretty">
+  <p class="font-sans text-lg leading-relaxed text-ink-soft mt-6 text-pretty">
     commun.ai cartographie ces initiatives en temps réel, projet par projet. Sans jargon. Sans promo. Sources citées, fiabilité indiquée.
   </p>
 
-  <p class="font-sans text-base leading-relaxed text-ink-soft mt-4 text-pretty">
+  <p class="font-sans text-lg leading-relaxed text-ink-soft mt-4 text-pretty">
     Chaque mois, une lettre fait le point sur les nouveaux projets repérés et les enseignements du terrain.
   </p>
 </section>
 
-<section class="max-w-5xl mx-auto px-6 py-20">
-  <div class="flex items-baseline justify-between mb-12 border-b border-rule pb-4">
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <div class="flex items-end justify-between mb-12 border-b border-rule pb-6">
     <div>
-      <h2 class="font-serif text-3xl text-ink" style="font-weight: 300;">Au sommaire de l'édition</h2>
-      <p class="font-serif italic text-ink-soft text-sm mt-1">Derniers projets entrés au catalogue</p>
+      <h2 class="font-display font-bold text-3xl md:text-4xl text-ink">Au sommaire de l'édition</h2>
+      <p class="font-mono text-sm uppercase tracking-wider text-ink-faint mt-2">Derniers projets entrés au catalogue</p>
     </div>
-    <%= link_to "Voir tous les projets →", projets_path, class: "font-sans text-sm uppercase tracking-wider text-accent hover:underline" %>
+    <%= link_to "Voir tous les projets →", projets_path, class: "font-sans text-base font-medium text-republic hover:text-republic-light" %>
   </div>
 
-  <div class="grid md:grid-cols-3 gap-8">
+  <div class="grid md:grid-cols-3 gap-6">
     <% @derniers_projets.each_with_index do |projet, i| %>
       <% couleur = projet.couleur_domaine %>
-      <article class="border border-rule/40 rounded-lg overflow-hidden bg-white/40 hover:shadow-md transition">
-        <div class="aspect-[3/2] flex items-center justify-center border-t-4" style="background-color: <%= couleur %>15; border-color: <%= couleur %>; color: <%= couleur %>;" aria-hidden="true">
+      <article class="border border-rule rounded-lg overflow-hidden bg-surface hover:border-accent hover:shadow-md transition">
+        <div class="aspect-[3/2] flex items-center justify-center border-t-4" style="background-color: var(--color-surface-alt); border-color: <%= couleur %>; color: <%= couleur %>;" aria-hidden="true">
           <%= lucide_icon(icone_pour_domaine(projet.domaine), class: "w-20 h-20") %>
         </div>
         <div class="p-5">
-          <span class="font-sans text-sm uppercase tracking-wider text-ink-soft">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
-          <h3 class="font-serif text-xl text-ink leading-tight mt-2" style="font-weight: 500;">
-            <%= link_to projet.titre, projet_path(projet), class: "hover:text-accent" %>
+          <span class="font-mono text-sm uppercase tracking-wider text-ink-faint">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
+          <h3 class="font-display font-semibold text-xl text-ink leading-tight mt-2">
+            <%= link_to projet.titre, projet_path(projet), class: "hover:text-accent transition" %>
           </h3>
-          <p class="font-serif italic text-ink-soft text-sm mt-1"><%= projet.collectivite %></p>
+          <p class="font-sans text-base text-ink-soft mt-1"><%= projet.collectivite %></p>
           <% if projet.description_courte.present? %>
-            <p class="font-sans text-sm text-ink leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
+            <p class="font-sans text-base text-ink leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
           <% end %>
           <% if projet.impact_chiffre.present? %>
-            <p class="font-serif italic text-sm text-republic mt-3">« <%= projet.impact_chiffre %> »</p>
+            <p class="font-display font-medium text-base text-republic mt-3">« <%= projet.impact_chiffre %> »</p>
           <% end %>
         </div>
       </article>
@@ -135,18 +135,15 @@
   </div>
 </section>
 
-<section class="bg-republic text-parchment py-20 px-6">
-  <div class="max-w-2xl mx-auto text-center">
-    <p class="font-sans text-sm uppercase tracking-wider text-parchment/70 mb-4">— Recevez la lettre —</p>
-    <h2 class="font-serif text-4xl md:text-5xl leading-tight mb-4 text-balance" style="font-weight: 300;">
-      Une publication mensuelle<br>
-      <em class="italic text-accent-glow">indépendante.</em>
+<section class="bg-republic text-white py-20 px-6">
+  <div class="max-w-3xl mx-auto text-center">
+    <p class="font-mono text-sm uppercase tracking-wider text-white/70 mb-4">— Recevez la lettre —</p>
+    <h2 class="font-display font-bold text-4xl md:text-5xl leading-tight mb-6 text-balance text-white">
+      Une publication mensuelle <em class="italic text-accent-glow">indépendante</em>.
     </h2>
-    <p class="font-serif italic text-parchment/80 text-lg mb-8 text-pretty">
+    <p class="font-sans text-lg text-white/80 mb-8 text-pretty">
       Le 1<sup>er</sup> de chaque mois, les nouveaux projets, les retours d'expérience, les chiffres-clés. Sans jargon, sans promo.
     </p>
-    <%= link_to newsletter_path, class: "inline-block font-sans text-sm uppercase tracking-widest border border-parchment text-parchment px-10 py-4 hover:bg-parchment hover:text-ink transition" do %>
-      S'abonner gratuitement
-    <% end %>
+    <%= link_to "S'abonner gratuitement", newsletter_path, class: "inline-block font-sans font-medium text-base bg-white text-republic hover:bg-accent hover:text-white px-8 py-3 rounded-md transition" %>
   </div>
 </section>

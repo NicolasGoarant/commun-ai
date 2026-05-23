@@ -66,40 +66,34 @@
       <%= yield %>
     </main>
 
-    <footer class="bg-ink text-parchment">
-      <div class="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
+    <footer class="bg-surface-alt text-ink-soft border-t border-rule">
+      <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
         <div>
-          <div class="font-serif text-2xl text-parchment leading-none" style="font-weight: 600;">commun<em class="italic text-parchment">.ai</em></div>
-          <p class="mt-4 text-sm text-rule leading-relaxed">
+          <div class="font-display font-bold text-2xl text-ink leading-none">commun<span class="text-accent">.ai</span></div>
+          <p class="mt-4 text-base text-ink-soft leading-relaxed">
             Observatoire indépendant des projets d'intelligence artificielle dans les collectivités locales françaises.
           </p>
         </div>
         <div>
-          <h3 class="font-serif italic text-parchment text-lg mb-4" style="font-weight: 400;">Naviguer</h3>
-          <ul class="space-y-2 text-sm">
-            <li><%= link_to "Carte interactive", root_path, class: "text-rule hover:text-parchment" %></li>
-            <li><%= link_to "Tous les projets", projets_path, class: "text-rule hover:text-parchment" %></li>
-            <li><%= link_to "À propos", a_propos_path, class: "text-rule hover:text-parchment" %></li>
+          <h3 class="font-display font-semibold text-base text-ink mb-4">Naviguer</h3>
+          <ul class="space-y-2 text-base">
+            <li><%= link_to "Carte interactive", root_path, class: "text-ink-soft hover:text-republic transition" %></li>
+            <li><%= link_to "Tous les projets", projets_path, class: "text-ink-soft hover:text-republic transition" %></li>
+            <li><%= link_to "À propos", a_propos_path, class: "text-ink-soft hover:text-republic transition" %></li>
           </ul>
         </div>
         <div>
-          <h3 class="font-serif italic text-parchment text-lg mb-4" style="font-weight: 400;">Rester informé</h3>
-          <p class="text-sm text-rule mb-4 leading-relaxed">Une lettre mensuelle sur l'IA dans le service public local.</p>
-          <%= link_to newsletter_path,
-              class: "inline-block border border-parchment text-parchment px-5 py-2 text-sm uppercase tracking-wider hover:bg-parchment hover:text-ink transition" do %>
-            S'abonner
-          <% end %>
+          <h3 class="font-display font-semibold text-base text-ink mb-4">Rester informé</h3>
+          <p class="text-base text-ink-soft mb-4 leading-relaxed">Une lettre mensuelle sur l'IA dans le service public local.</p>
+          <%= link_to "S'abonner", newsletter_path,
+              class: "inline-block bg-accent hover:bg-accent-hover text-white font-medium px-5 py-2 rounded-md text-base transition" %>
         </div>
       </div>
 
-      <div class="max-w-6xl mx-auto px-6 pb-6 text-center">
-        <div class="font-serif text-rule text-2xl leading-none select-none" aria-hidden="true">⁂</div>
-      </div>
-
-      <div class="border-t border-ink-soft/40">
-        <div class="max-w-6xl mx-auto px-6 py-5 text-center">
-          <p class="text-sm text-rule">© <%= Date.current.year %> commun.ai — données ouvertes, sources citées.</p>
-          <p class="font-serif italic text-ink-soft text-sm mt-2">Publication indépendante. Sources citées, données ouvertes.</p>
+      <div class="border-t border-rule">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-2">
+          <p class="font-mono text-sm uppercase tracking-wider text-ink-faint">© <%= Date.current.year %> commun.ai · données ouvertes · sources citées</p>
+          <p class="font-mono text-sm uppercase tracking-wider text-ink-faint">Publication indépendante</p>
         </div>
       </div>
     </footer>
