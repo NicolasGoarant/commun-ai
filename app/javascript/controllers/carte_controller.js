@@ -118,13 +118,13 @@ export default class extends Controller {
 
     const L = window.L
     data.projets.forEach((projet, index) => {
-      const color = COULEURS_DOMAINES[projet.domaine] || "#737373"
-      const delay = ((index * 0.27) % 3).toFixed(2)
+      const color = COULEURS_DOMAINES[projet.domaine] || "#6B7280"
       const icon = L.divIcon({
-        html: `<div class="leaflet-marker-pulse" style="width:14px;height:14px;border-radius:50%;background:${color};border:2px solid #ffffff;box-shadow:0 0 0 1px rgba(0,0,0,0.15),0 2px 4px rgba(0,0,0,0.2);animation-delay:${delay}s;"></div>`,
-        className: "",
-        iconSize: [14, 14],
-        iconAnchor: [7, 7]
+        className: 'commun-marker-wrapper',
+        html: `<div class="commun-marker" style="background-color: ${color};"></div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
+        popupAnchor: [0, -11]
       })
       const marker = L.marker([projet.latitude, projet.longitude], { icon: icon })
       marker.bindPopup(this.popupHtml(projet, color), { maxWidth: 300 })
@@ -135,18 +135,18 @@ export default class extends Controller {
 
   popupHtml(projet, color) {
     const impact = projet.impact_chiffre
-      ? `<p style="margin:6px 0 0;font-size:12px;color:#57534e;"><strong>Impact :</strong> ${escapeHtml(projet.impact_chiffre)}</p>`
+      ? `<p style="margin:8px 0 0;font-size:13px;color:#1A1410;font-family:'DM Sans',sans-serif;"><strong>Impact :</strong> ${escapeHtml(projet.impact_chiffre)}</p>`
       : ""
 
     return `
-      <div style="font-family:inherit;min-width:220px;">
-        <div style="display:inline-block;padding:2px 8px;border-radius:4px;color:#fff;font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;background-color:${color};">
+      <div style="font-family:'DM Sans',sans-serif;min-width:220px;color:#1A1410;">
+        <div style="display:inline-block;padding:4px 10px;color:#1A1410;font-size:11px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;background-color:${color};border:1.5px solid #1A1410;">
           ${escapeHtml(projet.domaine || "")}
         </div>
-        <h3 style="margin:8px 0 2px;font-size:15px;font-weight:700;color:#1c1917;line-height:1.3;">${escapeHtml(projet.titre)}</h3>
-        <p style="margin:0;font-size:12px;color:#78716c;">${escapeHtml(projet.collectivite)}</p>
+        <h3 style="margin:10px 0 2px;font-family:'Archivo',sans-serif;font-size:16px;font-weight:800;color:#1A1410;line-height:1.2;text-transform:uppercase;letter-spacing:-0.01em;">${escapeHtml(projet.titre)}</h3>
+        <p style="margin:0;font-size:13px;color:#6B5C50;font-weight:500;">${escapeHtml(projet.collectivite)}</p>
         ${impact}
-        <a href="${projet.url_fiche}" style="display:inline-block;margin-top:10px;color:#ea580c;font-size:13px;font-weight:600;text-decoration:none;">Voir la fiche →</a>
+        <a href="${projet.url_fiche}" style="display:inline-block;margin-top:12px;color:#FF5722;font-size:13px;font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:0.05em;">VOIR LA FICHE →</a>
       </div>
     `
   }
