@@ -147,17 +147,17 @@ h1, h2, h3, h4, .font-display {
 
 /* Vague verticale localisée qui traverse la photo hero de gauche à droite (~2s sur un cycle de 11s) */
 @keyframes wave-traverse {
-  0%, 40% {
-    clip-path: polygon(-15% 0%, -10% 0%, -5% 100%, -20% 100%);
+  0%, 35% {
+    clip-path: polygon(-20% 0%, -10% 0%, -5% 100%, -25% 100%);
   }
   50% {
-    clip-path: polygon(0% 0%, 12% 0%, 16% 100%, 4% 100%);
+    clip-path: polygon(8% 0%, 25% 0%, 30% 100%, 13% 100%);
   }
   70% {
-    clip-path: polygon(100% 0%, 112% 0%, 116% 100%, 104% 100%);
+    clip-path: polygon(95% 0%, 115% 0%, 120% 100%, 100% 100%);
   }
   85%, 100% {
-    clip-path: polygon(110% 0%, 120% 0%, 125% 100%, 115% 100%);
+    clip-path: polygon(115% 0%, 125% 0%, 130% 100%, 120% 100%);
   }
 }
 
@@ -206,4 +206,11 @@ h1, h2, h3, h4, .font-display {
   .project-card-shadow { box-shadow: 3px 3px 0 #1A1410 !important; }
   .project-card-shadow:hover { box-shadow: 5px 5px 0 #1A1410 !important; }
   .shadow-lichen-photo { box-shadow: 4px 4px 0 #1A1410; }
+}
+
+/* Évite la coupure caractère par caractère sur les H1 hero */
+.hero-title {
+  word-break: keep-all;
+  overflow-wrap: normal;
+  hyphens: none;
 }
