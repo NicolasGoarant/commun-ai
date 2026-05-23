@@ -35,23 +35,29 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-parchment text-ink min-h-screen flex flex-col antialiased">
-    <header class="bg-parchment border-b border-rule sticky top-0 z-30">
-      <div class="max-w-6xl mx-auto px-6 py-5 flex items-end justify-between">
+  <body class="bg-bg text-ink min-h-screen flex flex-col antialiased">
+    <div class="bg-ink text-bg py-2 px-6">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 text-xs font-mono uppercase tracking-wider">
+        <span>ÉDITION 05 / 2026</span>
+        <span class="hidden md:inline">30 PROJETS · 28 COLLECTIVITÉS · 17 DOMAINES</span>
+        <span class="hidden md:inline text-accent-glow">● VEILLE ACTIVE</span>
+      </div>
+    </div>
+
+    <header class="bg-surface border-b border-rule sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <div>
-          <%= link_to root_path, class: "block font-serif text-2xl text-ink leading-none", style: "font-weight: 600;" do %>
-            commun<em class="italic text-accent">.ai</em>
+          <%= link_to root_path, class: "block font-display font-bold text-2xl text-ink leading-none" do %>
+            commun<span class="text-accent">.ai</span>
           <% end %>
-          <p class="font-serif italic text-ink-soft text-sm mt-1 leading-none">Observatoire — édition mensuelle</p>
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-faint mt-1 leading-none">Observatoire · édition mensuelle</p>
         </div>
-        <nav class="flex items-center gap-8 text-sm uppercase tracking-wider text-ink-soft">
-          <%= link_to "Carte", root_path, class: "hover:text-ink" %>
-          <%= link_to "Projets", projets_path, class: "hover:text-ink" %>
-          <%= link_to "À propos", a_propos_path, class: "hover:text-ink" %>
-          <%= link_to newsletter_path,
-              class: "inline-block border border-ink text-ink px-4 py-2 hover:bg-ink hover:text-parchment transition" do %>
-            <span class="font-serif italic normal-case tracking-normal text-sm">S'abonner</span>
-          <% end %>
+        <nav class="flex items-center gap-8 text-base font-medium text-ink-soft">
+          <%= link_to "Carte", root_path, class: "hover:text-ink transition" %>
+          <%= link_to "Projets", projets_path, class: "hover:text-ink transition" %>
+          <%= link_to "À propos", a_propos_path, class: "hover:text-ink transition" %>
+          <%= link_to "S'abonner", newsletter_path,
+              class: "bg-accent hover:bg-accent-hover text-white font-medium px-5 py-2 rounded-md text-base transition" %>
         </nav>
       </div>
     </header>
