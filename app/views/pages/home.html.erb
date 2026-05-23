@@ -1,42 +1,61 @@
 <% content_for :title, "commun.ai — Observatoire de l'IA dans les collectivités locales" %>
 <% mois_fr = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] %>
 
-<section class="relative bg-bg border-b border-rule" style="min-height: 640px;">
-  <div class="relative z-10 max-w-7xl mx-auto px-6 py-12 lg:py-16">
-    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+<section class="bg-bg border-b border-rule">
+  <div class="max-w-[1600px] mx-auto px-6 py-10 lg:py-14">
 
-      <div class="lg:col-span-7">
-        <p class="font-mono text-sm uppercase tracking-wider text-accent mb-4">
+    <div class="grid lg:grid-cols-10 gap-8 lg:gap-12 items-start">
+
+      <div class="lg:col-span-4">
+        <p class="font-mono text-sm uppercase tracking-widest text-accent mb-5">
           — Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —
         </p>
 
-        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] text-ink text-balance">
+        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-5xl xl:text-6xl leading-[1.1] text-ink text-balance">
           L'observatoire des projets d'IA dans les
           <span class="text-republic">collectivités locales</span>
           françaises.
         </h1>
 
         <p class="font-sans text-lg lg:text-xl text-ink font-medium mt-6 leading-relaxed">
-          Cartographier, documenter et rendre lisible ce que les communes, départements et régions font réellement avec l'intelligence artificielle.
+          Une cartographie indépendante. Sources citées, fiabilité indiquée, sans jargon.
         </p>
 
         <div class="mt-8">
-          <form class="flex flex-col sm:flex-row gap-3" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
+          <form class="flex flex-col gap-3" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
             <input type="email" placeholder="votre@email.fr" required
-                   class="flex-1 px-4 py-3 rounded-md bg-white border border-rule-strong text-ink placeholder-ink-faint text-base focus:outline-none focus:ring-2 focus:ring-accent font-sans">
+                   class="w-full px-4 py-3 rounded-md bg-white border border-rule-strong text-ink placeholder-ink-faint text-base focus:outline-none focus:ring-2 focus:ring-accent font-sans">
             <button type="submit"
-                    class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-semibold text-base rounded-md transition font-sans whitespace-nowrap">
-              Recevoir la lettre
+                    class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium text-base rounded-md transition font-sans">
+              Recevoir la lettre mensuelle
             </button>
           </form>
-          <p class="font-sans text-base text-ink-soft mt-2">Une édition par mois. Désinscription en un clic.</p>
+          <p class="font-sans text-sm text-ink-soft mt-3">
+            Une édition par mois. Désinscription en un clic.
+          </p>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-rule grid grid-cols-3 gap-4">
+          <div>
+            <p class="font-display font-bold text-3xl text-republic" data-controller="counter" data-counter-target-value="<%= @nombre_projets %>">0</p>
+            <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-1">Projets</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-3xl text-republic" data-controller="counter" data-counter-target-value="<%= @nombre_collectivites %>">0</p>
+            <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-1">Collectivités</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-3xl text-republic" data-controller="counter" data-counter-target-value="<%= @domaines_stats.size %>">0</p>
+            <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-1">Domaines</p>
+          </div>
         </div>
       </div>
 
-      <div class="lg:col-span-5">
-        <div class="flex items-center justify-between mb-3">
-          <p class="font-mono text-sm uppercase tracking-wider text-ink-soft">
-            Carte interactive · <%= @nombre_projets %> projets
+      <div class="lg:col-span-6">
+
+        <div class="flex items-center justify-between mb-4">
+          <p class="font-mono text-sm uppercase tracking-widest text-ink-soft">
+            Carte interactive
           </p>
           <div class="flex items-center gap-2">
             <span class="relative flex h-2 w-2">
@@ -47,178 +66,44 @@
           </div>
         </div>
 
+        <div data-controller="filtres" class="mb-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button"
+                    data-action="click->filtres#filtrerTout"
+                    data-filtres-target="boutonTous"
+                    class="inline-flex items-center gap-2 px-3 py-2 rounded-full border-2 border-ink bg-ink text-white text-sm font-medium font-sans transition hover:bg-ink/90">
+              <span>Tous</span>
+              <span class="font-mono text-xs"><%= @nombre_projets %></span>
+            </button>
+
+            <% @domaines_stats.each do |nom_domaine, count| %>
+              <% couleur = Projet::DOMAINES_COULEURS[nom_domaine] || "#6b7280" %>
+              <button type="button"
+                      data-action="click->filtres#filtrerDomaine"
+                      data-filtres-target="bouton"
+                      data-domaine="<%= nom_domaine %>"
+                      data-couleur="<%= couleur %>"
+                      class="inline-flex items-center gap-2 px-3 py-2 rounded-full border-2 bg-white text-ink text-sm font-medium font-sans transition hover:shadow-sm"
+                      style="border-color: <%= couleur %>40;">
+                <span class="w-2 h-2 rounded-full" style="background-color: <%= couleur %>"></span>
+                <span><%= nom_domaine %></span>
+                <span class="font-mono text-xs text-ink-soft"><%= count %></span>
+              </button>
+            <% end %>
+          </div>
+        </div>
+
         <div data-controller="carte"
              data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>"
              class="bg-white rounded-lg border border-rule-strong overflow-hidden shadow-sm"
-             style="min-height: 520px;">
-          <div data-carte-target="map" class="h-full w-full" style="min-height: 520px;"></div>
+             style="height: 600px;">
+          <div data-carte-target="map" class="h-full w-full"></div>
         </div>
 
-        <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-2 text-right">
+        <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-3 text-right">
           Dernière mise à jour : <%= Date.current.strftime('%d %B %Y') %>
         </p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="relative w-full bg-republic text-white py-20 lg:py-28 overflow-hidden reveal" data-controller="reveal">
-
-  <div class="absolute inset-0 opacity-10">
-    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-      <pattern id="dots-edito" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
-        <circle cx="16" cy="16" r="1.5" fill="#fb923c"/>
-      </pattern>
-      <rect width="100%" height="100%" fill="url(#dots-edito)"/>
-    </svg>
-  </div>
-
-  <div class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-1 h-32 bg-accent"></div>
-
-  <div class="relative z-10 max-w-5xl mx-auto px-6">
-    <p class="font-mono text-sm uppercase tracking-widest text-accent-glow mb-6">
-      — Éditorial · <%= mois_fr[Date.current.month - 1].capitalize %> <%= Date.current.year %> —
-    </p>
-
-    <blockquote class="font-display font-light text-3xl md:text-4xl lg:text-5xl leading-[1.15] text-white max-w-4xl">
-      « La <span class="font-bold text-accent-glow">République</span> s'écrit aussi en lignes de code. »
-    </blockquote>
-
-    <div class="w-16 h-px bg-accent mt-8 mb-8"></div>
-
-    <p class="font-sans text-xl lg:text-2xl text-white leading-relaxed max-w-3xl font-medium">
-      36 % des collectivités françaises ont déjà testé un système d'IA. La transformation publique se joue désormais autant dans les délibérations municipales que dans les marchés publics IT. Sans bruit, sans manifeste, sans qu'on en parle vraiment.
-    </p>
-
-    <p class="font-sans text-lg lg:text-xl text-white/90 leading-relaxed max-w-3xl mt-6 font-medium">
-      commun.ai documente ce mouvement, projet par projet. Sources citées, fiabilité indiquée. Sans jargon.
-    </p>
-  </div>
-</section>
-
-<section class="bg-surface-alt py-16 lg:py-20 reveal" data-controller="reveal">
-  <div class="max-w-7xl mx-auto px-6">
-    <p class="font-mono text-sm uppercase tracking-wider text-accent">Panorama</p>
-    <h2 class="font-display font-bold text-3xl md:text-4xl text-ink mt-2">Les territoires de l'IA en France</h2>
-    <div class="w-16 h-1 bg-accent mt-4 mb-6"></div>
-    <p class="font-sans text-lg text-ink font-medium leading-relaxed max-w-2xl">
-      De l'eau aux déchets, de la voirie à la relation usagers, les collectivités déploient l'IA dans une dizaine de domaines. Chaque domaine son rythme.
-    </p>
-
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-12">
-      <% @domaines_stats.each do |nom_domaine, count| %>
-        <% couleur = Projet::DOMAINES_COULEURS[nom_domaine] || "#6b7280" %>
-        <% slug_domaine = nom_domaine.parameterize %>
-        <%= link_to projets_path(domaine: nom_domaine), class: "card-hover group block bg-surface rounded-lg border border-rule overflow-hidden hover:border-accent" do %>
-          <div class="h-16 flex items-center justify-center relative overflow-hidden" style="<%= placeholder_domaine_bg(nom_domaine) %>">
-            <svg class="absolute inset-0 w-full h-full opacity-25" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <pattern id="dots-<%= slug_domaine %>" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <circle cx="6" cy="6" r="1" fill="<%= couleur %>"/>
-                </pattern>
-              </defs>
-              <rect width="100%" height="100%" fill="url(#dots-<%= slug_domaine %>)"/>
-            </svg>
-            <div class="relative z-10" style="color: <%= couleur %>;">
-              <%= lucide_icon(icone_pour_domaine(nom_domaine), class: "w-8 h-8") %>
-            </div>
-          </div>
-
-          <div class="p-5">
-            <div class="flex items-baseline justify-between mb-2">
-              <span class="font-mono text-sm uppercase tracking-wider text-ink-faint"><%= 'projet'.pluralize(count) %></span>
-              <span class="font-display font-bold text-3xl" data-controller="counter" data-counter-target-value="<%= count %>" style="color: <%= couleur %>">0</span>
-            </div>
-            <p class="font-sans font-medium text-base text-ink group-hover:text-accent transition"><%= nom_domaine %></p>
-          </div>
-        <% end %>
-      <% end %>
-    </div>
-  </div>
-</section>
-
-<section class="max-w-3xl mx-auto px-6 py-16 lg:py-20 reveal" data-controller="reveal">
-  <p class="font-mono text-sm uppercase tracking-wider text-accent text-center">Constat — <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %></p>
-  <h2 class="font-display font-bold text-3xl md:text-4xl text-center text-ink mt-3"><span class="text-accent">L'IA</span> gagne les territoires</h2>
-  <div class="w-16 h-1 bg-accent my-8 mx-auto"></div>
-
-  <p class="font-sans text-lg lg:text-xl text-ink font-medium leading-relaxed text-pretty">
-    Fin 2025, plus d'une collectivité française sur deux de plus de 3 500 habitants avait déjà testé un système d'IA. En 2026, on parle de plusieurs centaines de projets dispersés sur le territoire — souvent isolés, rarement documentés, parfois abandonnés.
-  </p>
-
-  <p class="font-sans text-lg lg:text-xl text-ink font-medium leading-relaxed mt-6 text-pretty">
-    commun.ai cartographie ces initiatives en temps réel, projet par projet. Sans jargon. Sans promo. Sources citées, fiabilité indiquée.
-  </p>
-
-  <p class="font-sans text-lg lg:text-xl text-ink font-medium leading-relaxed mt-4 text-pretty">
-    Chaque mois, une lettre fait le point sur les nouveaux projets repérés et les enseignements du terrain.
-  </p>
-</section>
-
-<section class="max-w-7xl mx-auto px-6 py-16 lg:py-20 reveal" data-controller="reveal">
-  <div class="flex items-end justify-between mb-12 border-b border-rule pb-6">
-    <div>
-      <h2 class="font-display font-bold text-3xl md:text-4xl text-ink">Au sommaire de l'édition</h2>
-      <p class="font-mono text-sm uppercase tracking-wider text-ink-faint mt-2">Derniers projets entrés au catalogue</p>
-    </div>
-    <%= link_to "Voir tous les projets →", projets_path, class: "font-sans text-base font-medium text-republic hover:text-republic-light" %>
-  </div>
-
-  <div class="grid md:grid-cols-3 gap-6">
-    <% @derniers_projets.each_with_index do |projet, i| %>
-      <% couleur = projet.couleur_domaine %>
-      <% slug_projet_domaine = projet.domaine.parameterize %>
-      <article class="card-hover border border-rule rounded-lg overflow-hidden bg-surface hover:border-accent">
-        <div class="aspect-[3/2] flex items-center justify-center relative overflow-hidden border-t-4" style="<%= placeholder_domaine_bg(projet.domaine) %> border-color: <%= couleur %>;" aria-hidden="true">
-          <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="dots-sommaire-<%= projet.id %>" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-                <circle cx="8" cy="8" r="1.2" fill="<%= couleur %>"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#dots-sommaire-<%= projet.id %>)"/>
-          </svg>
-          <div class="relative z-10" style="color: <%= couleur %>;">
-            <%= lucide_icon(icone_pour_domaine(projet.domaine), class: "w-20 h-20") %>
-          </div>
-        </div>
-        <div class="p-5">
-          <span class="font-mono text-sm uppercase tracking-wider text-ink-faint">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
-          <h3 class="font-display font-semibold text-xl md:text-2xl text-ink leading-tight mt-2">
-            <%= link_to projet.titre, projet_path(projet), class: "hover:text-accent transition" %>
-          </h3>
-          <p class="font-sans text-base text-ink-soft mt-1"><%= projet.collectivite %></p>
-          <% if projet.description_courte.present? %>
-            <p class="font-sans text-base text-ink font-medium leading-relaxed mt-3 line-clamp-3"><%= projet.description_courte %></p>
-          <% end %>
-          <% if projet.impact_chiffre.present? %>
-            <p class="font-display font-medium text-base text-republic mt-3">« <%= projet.impact_chiffre %> »</p>
-          <% end %>
-        </div>
-      </article>
-    <% end %>
-  </div>
-</section>
-
-<section class="relative bg-republic text-white py-16 lg:py-20 px-6 overflow-hidden reveal" data-controller="reveal">
-
-  <div class="absolute inset-0 opacity-10">
-    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-      <pattern id="dots-newsletter" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
-        <circle cx="16" cy="16" r="1.5" fill="#fb923c"/>
-      </pattern>
-      <rect width="100%" height="100%" fill="url(#dots-newsletter)"/>
-    </svg>
-  </div>
-
-  <div class="relative z-10 max-w-3xl mx-auto text-center">
-    <p class="font-mono text-sm uppercase tracking-wider text-white/70 mb-4">— Recevez la lettre —</p>
-    <h2 class="font-display font-bold text-4xl md:text-5xl leading-tight mb-6 text-balance text-white">
-      Une publication mensuelle <em class="italic text-accent-glow">indépendante</em>.
-    </h2>
-    <p class="font-sans text-lg text-white/95 font-medium mb-8 text-pretty leading-relaxed">
-      Le 1<sup>er</sup> de chaque mois, les nouveaux projets, les retours d'expérience, les chiffres-clés. Sans jargon, sans promo.
-    </p>
-    <%= link_to "S'abonner gratuitement", newsletter_path, class: "inline-block font-sans font-semibold text-base bg-white text-republic hover:bg-accent hover:text-white px-8 py-3 rounded-md transition" %>
   </div>
 </section>
