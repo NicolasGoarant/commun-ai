@@ -95,17 +95,17 @@ export default class extends Controller {
 
     const L = window.L
     const domainesPresents = new Set()
-    data.projets.forEach((projet) => {
+    data.projets.forEach((projet, index) => {
       const color = COULEURS_DOMAINES[projet.domaine] || "#737373"
       domainesPresents.add(projet.domaine)
-      const marker = L.circleMarker([projet.latitude, projet.longitude], {
-        radius: 8,
-        fillColor: color,
-        color: "#ffffff",
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.9
+      const delay = ((index * 0.27) % 3).toFixed(2)
+      const icon = L.divIcon({
+        html: `<div class="leaflet-marker-pulse" style="width:14px;height:14px;border-radius:50%;background:${color};border:2px solid #ffffff;box-shadow:0 0 0 1px rgba(0,0,0,0.15),0 2px 4px rgba(0,0,0,0.2);animation-delay:${delay}s;"></div>`,
+        className: "",
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
       })
+      const marker = L.marker([projet.latitude, projet.longitude], { icon: icon })
       marker.bindPopup(this.popupHtml(projet, color), { maxWidth: 300 })
       this.cluster.addLayer(marker)
     })
