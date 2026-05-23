@@ -62,6 +62,30 @@
   </div>
 </section>
 
+<section class="relative w-full overflow-hidden" style="height: 420px;">
+  <%= image_tag "hero/hero-mairie.jpg", alt: "Mairie de Vaux-en-Beaujolais, dit Clochemerle",
+      class: "absolute inset-0 w-full h-full object-cover object-[center_35%]" %>
+
+  <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/65 to-ink/40"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 h-full flex items-center">
+    <div class="max-w-2xl">
+      <p class="font-mono text-sm uppercase tracking-wider text-accent-glow mb-4">
+        — Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —
+      </p>
+      <blockquote class="font-display font-light text-3xl md:text-4xl lg:text-5xl leading-tight text-white">
+        « Les <span class="font-bold text-accent-glow">querelles de clocher</span> ont changé d'échelle. »
+      </blockquote>
+      <p class="font-sans text-base text-white/80 mt-6 leading-relaxed max-w-xl">
+        Photo : ancienne mairie de Vaux-en-Beaujolais, village où Gabriel Chevallier situait son <em>Clochemerle</em> (1934). Près d'un siècle plus tard, les communes françaises débattent désormais de leurs projets d'intelligence artificielle.
+      </p>
+      <p class="font-mono text-xs uppercase tracking-wider text-white/50 mt-4">
+        Photo Wikimedia Commons · CC BY-SA
+      </p>
+    </div>
+  </div>
+</section>
+
 <section class="bg-surface-alt py-20">
   <div class="max-w-7xl mx-auto px-6">
     <p class="font-mono text-sm uppercase tracking-wider text-accent">Panorama</p>
