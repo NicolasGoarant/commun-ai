@@ -79,3 +79,12 @@ h1, h2, h3, h4, .font-display {
   animation: marker-pulse 3s ease-in-out infinite;
   transform-origin: center;
 }
+
+.reveal-cell {
+  opacity: 1;
+  transition: opacity 0.6s ease-out;
+}
+
+.reveal-cell.is-revealed {
+  opacity: 0;
+}
