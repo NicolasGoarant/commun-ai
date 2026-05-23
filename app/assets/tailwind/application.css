@@ -135,6 +135,16 @@ h1, h2, h3, h4, .font-display {
   50% { transform: scale(1.15); }
 }
 
+/* Pulsation de la trame de points orange sur la photo hero */
+@keyframes trame-pulse {
+  0%, 100% { opacity: 0.20; }
+  50% { opacity: 0.35; }
+}
+
+.trame-pulse {
+  animation: trame-pulse 4s ease-in-out infinite;
+}
+
 /* ─── Effets de révélation photo (gardés de la phase 11) ─── */
 .reveal-cell {
   background: #1A1410;
