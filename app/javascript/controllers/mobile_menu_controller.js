@@ -1,17 +1,19 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["panel"]
+  static targets = ["panel", "overlay"]
 
   toggle() {
-    if (this.panelTarget.classList.contains("hidden")) {
-      this.panelTarget.classList.remove("hidden")
-      this.panelTarget.classList.add("flex")
-      document.body.style.overflow = "hidden"
-    } else {
-      this.panelTarget.classList.remove("flex")
-      this.panelTarget.classList.add("hidden")
+    const isOpen = !this.panelTarget.classList.contains("translate-x-full")
+
+    if (isOpen) {
+      this.panelTarget.classList.add("translate-x-full")
+      this.overlayTarget.classList.add("hidden")
       document.body.style.overflow = ""
+    } else {
+      this.panelTarget.classList.remove("translate-x-full")
+      this.overlayTarget.classList.remove("hidden")
+      document.body.style.overflow = "hidden"
     }
   }
 

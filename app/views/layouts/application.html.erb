@@ -75,18 +75,37 @@
         </button>
       </div>
 
-      <div data-mobile-menu-target="panel" class="fixed inset-0 z-50 bg-ink text-white hidden flex-col p-6 md:hidden">
-        <button data-action="click->mobile-menu#toggle" class="self-end p-2" aria-label="Fermer">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-        <nav class="flex flex-col gap-6 mt-12 text-2xl font-display font-medium">
-          <%= link_to "Carte", root_path, class: "hover:text-accent transition" %>
-          <%= link_to "Projets", projets_path, class: "hover:text-accent transition" %>
-          <%= link_to "À propos", a_propos_path, class: "hover:text-accent transition" %>
-          <%= link_to "S'abonner", newsletter_path, class: "mt-4 inline-block bg-accent text-white px-6 py-3 rounded-md font-sans text-lg" %>
+      <div data-mobile-menu-target="overlay"
+           data-action="click->mobile-menu#toggle"
+           class="fixed inset-0 z-40 bg-ink/50 hidden md:hidden transition-opacity duration-300">
+      </div>
+
+      <div data-mobile-menu-target="panel"
+           class="fixed top-0 right-0 z-50 h-full w-4/5 max-w-sm bg-bg shadow-2xl transform translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col">
+
+        <div class="flex items-center justify-between p-6 border-b border-rule">
+          <span class="font-display font-bold text-xl text-ink">
+            commun<span class="inline-block w-1.5 h-1.5 rounded-full bg-accent mx-0.5 align-middle"></span><span class="text-accent">ai</span>
+          </span>
+          <button data-action="click->mobile-menu#toggle" class="p-2 text-ink-soft hover:text-ink" aria-label="Fermer le menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="flex flex-col p-6 gap-1">
+          <%= link_to "Carte", root_path, class: "block py-3 px-4 rounded-md text-lg font-medium text-ink hover:bg-rule/30 hover:text-accent transition" %>
+          <%= link_to "Projets", projets_path, class: "block py-3 px-4 rounded-md text-lg font-medium text-ink hover:bg-rule/30 hover:text-accent transition" %>
+          <%= link_to "À propos", a_propos_path, class: "block py-3 px-4 rounded-md text-lg font-medium text-ink hover:bg-rule/30 hover:text-accent transition" %>
         </nav>
+
+        <div class="mt-auto p-6 border-t border-rule">
+          <%= link_to "S'abonner à la lettre", newsletter_path, class: "block w-full text-center bg-accent hover:bg-accent-hover text-white font-medium text-base px-6 py-3 rounded-md transition" %>
+          <p class="font-mono text-xs uppercase tracking-wider text-ink-faint mt-4 text-center">
+            Édition mensuelle gratuite
+          </p>
+        </div>
       </div>
     </header>
 
