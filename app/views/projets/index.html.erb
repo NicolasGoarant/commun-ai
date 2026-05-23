@@ -1,45 +1,46 @@
 <% content_for :title, "Projets — commun.ai" %>
 
-<section class="container mx-auto px-5 py-12">
-  <header class="mb-8">
-    <h1 class="text-3xl font-bold text-stone-900 tracking-tight">Projets recensés</h1>
-    <p class="mt-2 text-stone-600"><%= @projets.size %> projet<%= "s" if @projets.size > 1 %> affiché<%= "s" if @projets.size > 1 %></p>
+<section class="max-w-7xl mx-auto px-6 py-12">
+  <header class="mb-10 pb-6 border-b border-rule">
+    <p class="font-mono text-sm uppercase tracking-wider text-republic mb-2">Catalogue</p>
+    <h1 class="font-display font-bold text-3xl md:text-4xl text-ink">Projets recensés</h1>
+    <p class="mt-2 font-sans text-base text-ink-soft"><%= @projets.size %> projet<%= "s" if @projets.size > 1 %> affiché<%= "s" if @projets.size > 1 %></p>
   </header>
 
   <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
     <aside class="lg:col-span-1">
-      <%= form_with url: projets_path, method: :get, local: true, class: "bg-white border border-stone-200 rounded-lg p-5 space-y-5" do |f| %>
-        <h2 class="font-bold text-stone-900">Filtrer</h2>
+      <%= form_with url: projets_path, method: :get, local: true, class: "bg-surface border border-rule rounded-lg p-5 space-y-5" do |f| %>
+        <h2 class="font-display font-semibold text-base text-ink">Filtrer</h2>
 
         <div>
-          <%= f.label :domaine, "Domaine", class: "block text-sm font-medium text-stone-700 mb-1" %>
+          <%= f.label :domaine, "Domaine", class: "block font-sans text-sm font-medium text-ink-soft mb-1" %>
           <%= f.select :domaine,
               options_for_select([["Tous", ""]] + @domaines_disponibles.map { |d| [d, d] }, params[:domaine]),
               {},
-              class: "w-full px-3 py-2 border border-stone-300 rounded-md text-sm focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600" %>
+              class: "w-full px-3 py-2 border border-rule-strong rounded-md text-base bg-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent" %>
         </div>
 
         <div>
-          <%= f.label :region, "Région", class: "block text-sm font-medium text-stone-700 mb-1" %>
+          <%= f.label :region, "Région", class: "block font-sans text-sm font-medium text-ink-soft mb-1" %>
           <%= f.select :region,
               options_for_select([["Toutes", ""]] + @regions_disponibles.map { |r| [r, r] }, params[:region]),
               {},
-              class: "w-full px-3 py-2 border border-stone-300 rounded-md text-sm focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600" %>
+              class: "w-full px-3 py-2 border border-rule-strong rounded-md text-base bg-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent" %>
         </div>
 
         <div>
-          <%= f.label :type_collectivite, "Type de collectivité", class: "block text-sm font-medium text-stone-700 mb-1" %>
+          <%= f.label :type_collectivite, "Type de collectivité", class: "block font-sans text-sm font-medium text-ink-soft mb-1" %>
           <%= f.select :type_collectivite,
               options_for_select([["Tous", ""]] + @types_disponibles.map { |t| [t, t] }, params[:type_collectivite]),
               {},
-              class: "w-full px-3 py-2 border border-stone-300 rounded-md text-sm focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600" %>
+              class: "w-full px-3 py-2 border border-rule-strong rounded-md text-base bg-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent" %>
         </div>
 
         <div class="flex items-center justify-between pt-2">
           <%= f.submit "Filtrer",
-              class: "px-4 py-2 bg-orange-600 text-white text-sm font-medium rounded-md hover:bg-orange-700 cursor-pointer" %>
+              class: "px-4 py-2 bg-accent hover:bg-accent-hover text-white text-base font-medium rounded-md cursor-pointer transition" %>
           <% if params[:domaine].present? || params[:region].present? || params[:type_collectivite].present? %>
-            <%= link_to "Réinitialiser", projets_path, class: "text-sm text-stone-500 hover:text-orange-600 underline" %>
+            <%= link_to "Réinitialiser", projets_path, class: "text-sm text-ink-soft hover:text-republic underline" %>
           <% end %>
         </div>
       <% end %>
@@ -47,28 +48,28 @@
 
     <div class="lg:col-span-3">
       <% if @projets.empty? %>
-        <div class="bg-white border border-stone-200 rounded-lg p-10 text-center text-stone-500">
+        <div class="bg-surface border border-rule rounded-lg p-10 text-center text-ink-soft">
           Aucun projet ne correspond à ces filtres.
         </div>
       <% else %>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <% @projets.each do |projet| %>
-            <%= link_to projet_path(projet), class: "block bg-white rounded-lg border border-stone-200 p-5 hover:border-orange-500 hover:shadow-md transition" do %>
+            <%= link_to projet_path(projet), class: "block bg-surface rounded-lg border border-rule p-5 hover:border-accent hover:shadow-md transition" do %>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="inline-block text-sm font-semibold uppercase tracking-wider px-2 py-1 rounded text-white"
+                <span class="inline-block font-mono text-sm font-medium uppercase tracking-wider px-3 py-1 rounded text-white"
                       style="background-color: <%= projet.couleur_domaine %>;">
                   <%= projet.domaine %>
                 </span>
                 <% if projet.statut.present? %>
-                  <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+                  <span class="inline-block font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">
                     <%= projet.statut %>
                   </span>
                 <% end %>
               </div>
-              <h3 class="mt-3 text-lg font-bold text-stone-900 leading-snug"><%= projet.titre %></h3>
-              <p class="mt-1 text-sm text-stone-500"><%= projet.collectivite %> — <%= projet.type_collectivite %></p>
+              <h3 class="mt-3 font-display font-semibold text-lg text-ink leading-snug"><%= projet.titre %></h3>
+              <p class="mt-1 font-sans text-sm text-ink-soft"><%= projet.collectivite %> — <%= projet.type_collectivite %></p>
               <% if projet.description_courte.present? %>
-                <p class="mt-3 text-sm text-stone-600 line-clamp-3"><%= projet.description_courte %></p>
+                <p class="mt-3 font-sans text-base text-ink leading-relaxed line-clamp-3"><%= projet.description_courte %></p>
               <% end %>
             <% end %>
           <% end %>

@@ -1,89 +1,89 @@
 <% content_for :title, "#{@projet.titre} — commun.ai" %>
 
-<section class="container mx-auto px-5 py-10 max-w-4xl">
-  <nav class="text-sm text-stone-500 mb-6">
-    <%= link_to "← Retour aux projets", projets_path, class: "hover:text-orange-600" %>
+<section class="max-w-4xl mx-auto px-6 py-12">
+  <nav class="font-mono text-sm uppercase tracking-wider text-ink-faint mb-6">
+    <%= link_to "← Retour aux projets", projets_path, class: "hover:text-republic transition" %>
   </nav>
 
-  <div class="flex items-center gap-2 flex-wrap mb-4">
-    <span class="inline-block text-sm font-semibold uppercase tracking-wider px-2 py-1 rounded text-white"
+  <div class="flex items-center gap-2 flex-wrap mb-6">
+    <span class="inline-block font-mono text-sm font-medium uppercase tracking-wider px-3 py-1 rounded text-white"
           style="background-color: <%= @projet.couleur_domaine %>;">
       <%= @projet.domaine %>
     </span>
-    <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+    <span class="inline-block font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">
       <%= @projet.type_collectivite %>
     </span>
     <% if @projet.statut.present? %>
-      <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+      <span class="inline-block font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">
         <%= @projet.statut %>
       </span>
     <% end %>
     <% if @projet.annee_lancement.present? %>
-      <span class="inline-block text-sm font-medium px-2 py-1 rounded bg-stone-100 text-stone-700">
+      <span class="inline-block font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">
         <%= @projet.annee_lancement %>
       </span>
     <% end %>
   </div>
 
-  <h1 class="text-3xl md:text-4xl font-bold text-ink tracking-tight leading-tight">
+  <h1 class="font-display font-bold text-3xl md:text-4xl text-ink leading-tight">
     <%= @projet.titre %>
   </h1>
-  <p class="mt-3 text-lg text-stone-600">
-    <strong class="text-stone-900"><%= @projet.collectivite %></strong>
+  <p class="mt-3 text-lg text-ink-soft">
+    <strong class="font-medium text-ink"><%= @projet.collectivite %></strong>
     <% if @projet.region.present? %>· <%= @projet.region %><% end %>
     <% if @projet.departement.present? %>· <%= @projet.departement %><% end %>
   </p>
 
   <% if @projet.description_courte.present? %>
-    <p class="mt-6 text-stone-700 text-lg leading-relaxed">
+    <p class="mt-6 text-ink text-lg leading-relaxed">
       <%= @projet.description_courte %>
     </p>
   <% end %>
 
   <% if @projet.impact_chiffre.present? %>
-    <div class="mt-8 bg-republic/10 border-l-4 border-republic p-5 rounded-r">
-      <div class="text-sm font-semibold uppercase tracking-wider text-republic mb-1">Impact mesuré</div>
-      <div class="text-ink font-medium text-lg"><%= @projet.impact_chiffre %></div>
+    <div class="mt-8 bg-republic/5 border-l-4 border-republic p-5 rounded-r">
+      <div class="font-mono text-sm font-medium uppercase tracking-wider text-republic mb-1">Impact mesuré</div>
+      <div class="font-display font-semibold text-ink text-xl"><%= @projet.impact_chiffre %></div>
     </div>
   <% end %>
 
   <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="bg-white border border-stone-200 rounded-lg p-5">
-      <div class="text-sm font-semibold uppercase tracking-wider text-stone-500">Type d'IA</div>
-      <div class="mt-1 text-stone-900 font-medium"><%= @projet.type_ia.presence || "À documenter" %></div>
+    <div class="bg-surface border border-rule rounded-lg p-5">
+      <div class="font-mono text-sm uppercase tracking-wider text-ink-faint">Type d'IA</div>
+      <div class="mt-1 font-sans text-ink font-medium text-base"><%= @projet.type_ia.presence || "À documenter" %></div>
     </div>
-    <div class="bg-white border border-stone-200 rounded-lg p-5">
-      <div class="text-sm font-semibold uppercase tracking-wider text-stone-500">Prestataire</div>
-      <div class="mt-1 text-stone-900 font-medium"><%= @projet.prestataire.presence || "À documenter" %></div>
+    <div class="bg-surface border border-rule rounded-lg p-5">
+      <div class="font-mono text-sm uppercase tracking-wider text-ink-faint">Prestataire</div>
+      <div class="mt-1 font-sans text-ink font-medium text-base"><%= @projet.prestataire.presence || "À documenter" %></div>
     </div>
   </div>
 
   <% if @projet.source_principale.present? || @projet.url_source.present? %>
-    <div class="mt-10 pt-6 border-t border-stone-200">
-      <div class="text-sm font-semibold uppercase tracking-wider text-stone-500 mb-2">Source</div>
+    <div class="mt-10 pt-6 border-t border-rule">
+      <div class="font-mono text-sm uppercase tracking-wider text-ink-faint mb-2">Source</div>
       <div class="flex items-center gap-3 flex-wrap">
         <% if @projet.url_source.present? %>
           <%= link_to @projet.source_principale.presence || @projet.url_source,
               @projet.url_source, target: "_blank", rel: "noopener",
-              class: "text-orange-600 hover:text-orange-700 font-medium underline" %>
+              class: "text-republic hover:text-republic-light font-medium underline text-base" %>
         <% else %>
-          <span class="text-stone-900 font-medium"><%= @projet.source_principale %></span>
+          <span class="text-ink font-medium text-base"><%= @projet.source_principale %></span>
         <% end %>
         <% if @projet.fiabilite.present? %>
-          <span class="text-sm px-2 py-1 rounded bg-stone-100 text-stone-700">Fiabilité : <%= @projet.fiabilite %></span>
+          <span class="font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">Fiabilité : <%= @projet.fiabilite %></span>
         <% end %>
       </div>
     </div>
   <% end %>
 
   <% if @projets_connexes.any? %>
-    <div class="mt-16 pt-8 border-t border-stone-200">
-      <h2 class="text-2xl font-bold text-stone-900 mb-6">Autres projets du domaine « <%= @projet.domaine %> »</h2>
+    <div class="mt-16 pt-8 border-t border-rule">
+      <h2 class="font-display font-bold text-2xl text-ink mb-6">Autres projets du domaine « <%= @projet.domaine %> »</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <% @projets_connexes.each do |connexe| %>
-          <%= link_to projet_path(connexe), class: "block bg-white rounded-lg border border-stone-200 p-5 hover:border-orange-500 hover:shadow-md transition" do %>
-            <h3 class="text-base font-bold text-stone-900 leading-snug"><%= connexe.titre %></h3>
-            <p class="mt-1 text-sm text-stone-500"><%= connexe.collectivite %></p>
+          <%= link_to projet_path(connexe), class: "block bg-surface rounded-lg border border-rule p-5 hover:border-accent hover:shadow-md transition" do %>
+            <h3 class="font-display font-semibold text-base text-ink leading-snug"><%= connexe.titre %></h3>
+            <p class="mt-1 text-sm text-ink-soft"><%= connexe.collectivite %></p>
           <% end %>
         <% end %>
       </div>
