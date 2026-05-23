@@ -1,60 +1,73 @@
 <% content_for :title, "commun.ai — Observatoire de l'IA dans les collectivités locales" %>
 <% mois_fr = %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] %>
 
-<section class="bg-bg border-b border-rule">
-  <div class="max-w-7xl mx-auto px-6 py-12 lg:py-16">
+<section class="relative overflow-hidden border-b border-rule" style="min-height: 700px;">
 
-    <div class="max-w-4xl mb-10 lg:mb-12">
-      <p class="font-mono text-sm uppercase tracking-wider text-accent mb-4">— Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —</p>
+  <div class="absolute inset-0 z-0">
+    <%= image_tag "hero/hero-mairie.jpg", alt: "",
+        class: "absolute inset-0 w-full h-full object-cover object-[center_30%]",
+        style: "filter: grayscale(85%) brightness(1.1) contrast(0.9);" %>
+    <div class="absolute inset-0 bg-bg/85"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-bg/95 via-bg/70 to-bg/40"></div>
+  </div>
 
-      <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.1] text-ink text-balance">
-        L'observatoire des projets d'IA<br>
-        dans les <span class="text-republic">collectivités locales</span><br>
-        françaises.
-      </h1>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 py-12 lg:py-16">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-      <p class="font-sans text-lg md:text-xl text-ink-soft mt-6 max-w-2xl leading-relaxed">
-        Cartographier, documenter et rendre lisible ce que les communes, départements et régions font réellement avec l'intelligence artificielle.
-      </p>
-
-      <div class="mt-8 max-w-xl">
-        <form class="flex flex-col sm:flex-row gap-3" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
-          <input type="email" placeholder="votre@email.fr" required
-                 class="flex-1 px-4 py-3 rounded-md bg-white border border-rule-strong text-ink placeholder-ink-faint text-base focus:outline-none focus:ring-2 focus:ring-accent font-sans">
-          <button type="submit"
-                  class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium text-base rounded-md transition font-sans whitespace-nowrap">
-            Recevoir la lettre
-          </button>
-        </form>
-        <p class="font-sans text-sm text-ink-faint mt-2">Une édition par mois. Désinscription en un clic.</p>
-      </div>
-    </div>
-
-    <div class="grid lg:grid-cols-5 gap-6 lg:gap-8">
-
-      <div class="lg:col-span-2 relative rounded-lg overflow-hidden border border-rule-strong" style="min-height: 400px;">
-        <%= image_tag "hero/hero-mairie.jpg", alt: "Mairie de Vaux-en-Beaujolais",
-            class: "absolute inset-0 w-full h-full object-cover object-[center_30%]" %>
-        <div class="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"></div>
-        <p class="absolute bottom-3 left-4 right-4 font-mono text-xs text-white/85 tracking-wide">
-          MAIRIE DE VAUX-EN-BEAUJOLAIS — DIT CLOCHEMERLE
+      <div class="lg:col-span-5">
+        <p class="font-mono text-sm uppercase tracking-wider text-accent mb-4">
+          — Édition de <%= mois_fr[Date.current.month - 1] %> <%= Date.current.year %> —
         </p>
+
+        <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-5xl xl:text-6xl leading-[1.1] text-ink text-balance">
+          L'observatoire des projets d'IA dans les
+          <span class="text-republic">collectivités locales</span>
+          françaises.
+        </h1>
+
+        <p class="font-sans text-lg md:text-xl text-ink mt-6 leading-relaxed">
+          Cartographier, documenter et rendre lisible ce que les communes, départements et régions font réellement avec l'intelligence artificielle.
+        </p>
+
+        <div class="mt-8">
+          <form class="flex flex-col sm:flex-row gap-3" onsubmit="alert('À brancher sur Buttondown ou Brevo'); return false;">
+            <input type="email" placeholder="votre@email.fr" required
+                   class="flex-1 px-4 py-3 rounded-md bg-white border border-rule-strong text-ink placeholder-ink-faint text-base focus:outline-none focus:ring-2 focus:ring-accent font-sans">
+            <button type="submit"
+                    class="px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium text-base rounded-md transition font-sans whitespace-nowrap">
+              Recevoir la lettre
+            </button>
+          </form>
+          <p class="font-sans text-sm text-ink-soft mt-2">Une édition par mois. Désinscription en un clic.</p>
+        </div>
       </div>
 
-      <div class="lg:col-span-3 flex flex-col">
-        <div class="flex items-baseline justify-between mb-3">
-          <p class="font-mono text-sm uppercase tracking-wider text-ink-soft">Carte des <%= @nombre_projets %> projets</p>
-          <%= link_to "Voir la liste →", projets_path, class: "font-sans text-sm font-medium text-republic hover:text-republic-light" %>
+      <div class="lg:col-span-7">
+        <div class="flex items-center justify-between mb-3">
+          <p class="font-mono text-sm uppercase tracking-wider text-ink-soft">
+            Carte interactive · <%= @nombre_projets %> projets
+          </p>
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+            </span>
+            <span class="font-mono text-xs uppercase tracking-wider text-accent">Veille active</span>
+          </div>
         </div>
+
         <div data-controller="carte"
              data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>"
-             class="flex-1 bg-white rounded-lg border border-rule-strong overflow-hidden"
-             style="min-height: 400px;">
-          <div data-carte-target="map" class="h-full w-full" style="min-height: 400px;"></div>
+             class="bg-white rounded-lg border border-rule-strong overflow-hidden shadow-sm"
+             style="height: 520px;">
+          <div data-carte-target="map" class="h-full w-full"></div>
         </div>
+
+        <p class="font-mono text-xs uppercase tracking-wider text-ink-soft mt-2 text-right">
+          Dernière mise à jour : <%= Date.current.strftime('%d %B %Y') %>
+        </p>
       </div>
     </div>
-
   </div>
 </section>
 
