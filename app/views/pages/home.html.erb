@@ -61,3 +61,69 @@
     </div>
   </div>
 </section>
+
+<section class="bg-surface-alt border-b border-rule py-12 lg:py-16">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <p class="font-mono text-sm uppercase tracking-widest text-accent mb-3">
+          — Carte interactive —
+        </p>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-ink leading-tight">
+          Explorez les <%= @nombre_projets %> projets recensés
+        </h2>
+      </div>
+      <div class="hidden md:flex items-center gap-2">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+        </span>
+        <span class="font-mono text-sm uppercase tracking-wider text-accent">Veille active</span>
+      </div>
+    </div>
+
+    <div data-controller="filtres" class="mb-6">
+      <div class="flex flex-wrap gap-2">
+        <button type="button"
+                data-action="click->filtres#filtrerTout"
+                data-filtres-target="boutonTous"
+                class="inline-flex items-center gap-2 px-3 py-2 rounded-full border-2 border-ink bg-ink text-white text-sm font-medium font-sans transition hover:bg-ink/90">
+          <span>Tous</span>
+          <span class="font-mono text-xs"><%= @nombre_projets %></span>
+        </button>
+
+        <% @domaines_stats.each do |nom_domaine, count| %>
+          <% couleur = Projet::DOMAINES_COULEURS[nom_domaine] || "#6b7280" %>
+          <button type="button"
+                  data-action="click->filtres#filtrerDomaine"
+                  data-filtres-target="bouton"
+                  data-domaine="<%= nom_domaine %>"
+                  data-couleur="<%= couleur %>"
+                  class="inline-flex items-center gap-2 px-3 py-2 rounded-full border-2 bg-white text-ink text-sm font-medium font-sans transition hover:shadow-sm"
+                  style="border-color: <%= couleur %>40;">
+            <span class="w-2 h-2 rounded-full" style="background-color: <%= couleur %>"></span>
+            <span><%= nom_domaine %></span>
+            <span class="font-mono text-xs text-ink-soft"><%= count %></span>
+          </button>
+        <% end %>
+      </div>
+    </div>
+
+    <div data-controller="carte"
+         data-carte-api-url-value="<%= api_v1_projets_path(format: :json) %>"
+         class="bg-white rounded-lg border border-rule-strong overflow-hidden shadow-md"
+         style="height: 700px;">
+      <div data-carte-target="map" class="h-full w-full"></div>
+    </div>
+
+    <div class="flex items-center justify-between mt-4">
+      <p class="font-mono text-sm uppercase tracking-wider text-ink-soft">
+        Cliquez un point pour ouvrir la fiche projet
+      </p>
+      <p class="font-mono text-sm uppercase tracking-wider text-ink-soft">
+        Dernière mise à jour : <%= Date.current.strftime('%d %B %Y') %>
+      </p>
+    </div>
+  </div>
+</section>
