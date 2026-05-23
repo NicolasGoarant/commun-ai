@@ -117,10 +117,8 @@ export default class extends Controller {
     const data = await response.json()
 
     const L = window.L
-    const domainesPresents = new Set()
     data.projets.forEach((projet, index) => {
       const color = COULEURS_DOMAINES[projet.domaine] || "#737373"
-      domainesPresents.add(projet.domaine)
       const delay = ((index * 0.27) % 3).toFixed(2)
       const icon = L.divIcon({
         html: `<div class="leaflet-marker-pulse" style="width:14px;height:14px;border-radius:50%;background:${color};border:2px solid #ffffff;box-shadow:0 0 0 1px rgba(0,0,0,0.15),0 2px 4px rgba(0,0,0,0.2);animation-delay:${delay}s;"></div>`,
@@ -133,38 +131,6 @@ export default class extends Controller {
       this.cluster.addLayer(marker)
       this.markers.push({ marker, projet })
     })
-
-    this.addLegend(Array.from(domainesPresents).sort())
-  }
-
-  addLegend(domaines) {
-    const L = window.L
-    const legend = L.control({ position: "bottomleft" })
-
-    legend.onAdd = () => {
-      const div = L.DomUtil.create("div", "carte-legend")
-      div.style.cssText = "background:#ffffff;padding:10px 12px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,0.15);font-family:inherit;font-size:12px;line-height:1.5;max-width:220px;"
-
-      const items = domaines.map((d) => {
-        const color = COULEURS_DOMAINES[d] || "#737373"
-        return `<div style="display:flex;align-items:center;gap:8px;margin:2px 0;">
-          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,0.1);flex-shrink:0;"></span>
-          <span style="color:#1c1917;">${escapeHtml(d)}</span>
-        </div>`
-      }).join("")
-
-      div.innerHTML = `
-        <div style="font-weight:700;color:#1c1917;margin-bottom:6px;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;">Domaines</div>
-        ${items}
-      `
-
-      L.DomEvent.disableClickPropagation(div)
-      L.DomEvent.disableScrollPropagation(div)
-      return div
-    }
-
-    legend.addTo(this.map)
-    this.legend = legend
   }
 
   popupHtml(projet, color) {
