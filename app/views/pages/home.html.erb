@@ -29,7 +29,7 @@
               Recevoir la lettre
             </button>
           </form>
-          <p class="font-sans text-sm text-ink-soft mt-2">Une édition par mois. Désinscription en un clic.</p>
+          <p class="font-sans text-base text-ink-soft mt-2">Une édition par mois. Désinscription en un clic.</p>
         </div>
       </div>
 
@@ -54,7 +54,7 @@
           <div data-carte-target="map" class="h-full w-full" style="min-height: 520px;"></div>
         </div>
 
-        <p class="font-mono text-xs uppercase tracking-wider text-ink-soft mt-2 text-right">
+        <p class="font-mono text-sm uppercase tracking-wider text-ink-soft mt-2 text-right">
           Dernière mise à jour : <%= Date.current.strftime('%d %B %Y') %>
         </p>
       </div>
@@ -163,7 +163,7 @@
         </div>
         <div class="p-5">
           <span class="font-mono text-sm uppercase tracking-wider text-ink-faint">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
-          <h3 class="font-display font-semibold text-xl text-ink leading-tight mt-2">
+          <h3 class="font-display font-semibold text-xl md:text-2xl text-ink leading-tight mt-2">
             <%= link_to projet.titre, projet_path(projet), class: "hover:text-accent transition" %>
           </h3>
           <p class="font-sans text-base text-ink-soft mt-1"><%= projet.collectivite %></p>

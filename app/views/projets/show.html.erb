@@ -25,7 +25,7 @@
     <% end %>
   </div>
 
-  <h1 class="font-display font-bold text-3xl md:text-4xl text-ink leading-tight">
+  <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
     <%= @projet.titre %>
   </h1>
   <p class="mt-3 text-lg text-ink-soft">
@@ -81,9 +81,9 @@
       <h2 class="font-display font-bold text-2xl text-ink mb-6">Autres projets du domaine « <%= @projet.domaine %> »</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <% @projets_connexes.each do |connexe| %>
-          <%= link_to projet_path(connexe), class: "block bg-surface rounded-lg border border-rule p-5 hover:border-accent hover:shadow-md transition" do %>
-            <h3 class="font-display font-semibold text-base text-ink leading-snug"><%= connexe.titre %></h3>
-            <p class="mt-1 text-sm text-ink-soft"><%= connexe.collectivite %></p>
+          <%= link_to projet_path(connexe), class: "card-hover block bg-surface rounded-lg border border-rule p-5 hover:border-accent" do %>
+            <h3 class="font-display font-semibold text-xl text-ink leading-snug"><%= connexe.titre %></h3>
+            <p class="mt-1 text-base text-ink-soft"><%= connexe.collectivite %></p>
           <% end %>
         <% end %>
       </div>
