@@ -116,10 +116,9 @@
   <div class="grid md:grid-cols-3 gap-8">
     <% @derniers_projets.each_with_index do |projet, i| %>
       <% couleur = projet.couleur_domaine %>
-      <% emoji = Projet::DOMAINES_EMOJIS[projet.domaine] || "📍" %>
-      <article class="border border-rule/40 rounded-lg overflow-hidden bg-white/40 hover:shadow-md transition" style="border-top: 2px solid <%= couleur %>;">
-        <div class="flex items-center justify-center h-[180px]" style="background-color: <%= couleur %>15;">
-          <span class="text-6xl" style="filter: drop-shadow(0 2px 4px <%= couleur %>30);" aria-hidden="true"><%= emoji %></span>
+      <article class="border border-rule/40 rounded-lg overflow-hidden bg-white/40 hover:shadow-md transition">
+        <div class="aspect-[3/2] flex items-center justify-center border-t-4" style="background-color: <%= couleur %>15; border-color: <%= couleur %>; color: <%= couleur %>;" aria-hidden="true">
+          <%= lucide_icon(icone_pour_domaine(projet.domaine), class: "w-20 h-20") %>
         </div>
         <div class="p-5">
           <span class="font-sans text-sm uppercase tracking-wider text-ink-soft">N° <%= '%02d' % (i + 1) %> · <%= projet.domaine %></span>
