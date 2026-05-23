@@ -1,75 +1,188 @@
 <% content_for :title, "À propos — commun.ai" %>
+<% content_for :meta_description, "Qui porte commun.ai, pourquoi, et comment. Observatoire indépendant des projets d'IA dans les collectivités locales françaises." %>
 
-<section class="relative w-full bg-republic text-white py-20 lg:py-28 overflow-hidden">
-  <div class="absolute inset-0 opacity-10">
+<!-- ─── 1. HERO COMPACT TYPO PURE ─── -->
+<section class="bg-republic text-white py-16 lg:py-20 border-b-2 border-ink relative overflow-hidden">
+  <!-- Pattern décoratif subtil -->
+  <div class="absolute inset-0 opacity-10 pointer-events-none">
     <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-      <pattern id="dots-edito" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
-        <circle cx="16" cy="16" r="1.5" fill="#fb923c"/>
+      <pattern id="dots-apropos" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+        <circle cx="16" cy="16" r="1.5" fill="#FF5722"/>
       </pattern>
-      <rect width="100%" height="100%" fill="url(#dots-edito)"/>
+      <rect width="100%" height="100%" fill="url(#dots-apropos)"/>
     </svg>
   </div>
 
   <div class="relative z-10 max-w-5xl mx-auto px-4 md:px-6">
-    <p class="font-mono text-sm uppercase tracking-widest text-accent-glow mb-6">— Manifeste —</p>
-    <blockquote class="font-display font-light text-3xl md:text-4xl lg:text-5xl leading-[1.15] text-white max-w-4xl">
-      « La <span class="font-bold text-accent-glow">République</span> s'écrit aussi en lignes de code. »
-    </blockquote>
+    <p class="font-mono text-sm uppercase tracking-widest text-solar mb-4">— À PROPOS —</p>
+    <h1 class="font-display font-black text-3xl md:text-5xl lg:text-6xl text-white uppercase leading-[0.95] tracking-tight max-w-3xl">
+      « LA <span class="text-solar">RÉPUBLIQUE</span><br>
+      S'ÉCRIT AUSSI EN<br>
+      LIGNES DE CODE. »
+    </h1>
+    <p class="font-body text-lg md:text-xl text-white/90 mt-8 leading-relaxed font-medium max-w-2xl">
+      commun.ai est un observatoire indépendant. Une carte, une lettre mensuelle, des fiches. Pas plus, pas moins.
+    </p>
   </div>
 </section>
 
-<section class="max-w-3xl mx-auto px-4 md:px-6 py-20">
-  <p class="font-mono text-sm uppercase tracking-widest text-accent mb-4">— Constat · Mai 2026 —</p>
-  <h2 class="font-display font-bold text-3xl md:text-4xl text-ink leading-tight mb-8">
-    <span class="text-accent">L'IA</span> gagne les territoires
-  </h2>
+<!-- ─── 2. QUI : photo + bio ─── -->
+<section class="bg-cream py-16 lg:py-24 border-b-2 border-ink">
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
 
-  <div class="space-y-6 font-sans text-lg lg:text-xl text-ink font-medium leading-relaxed">
-    <p>Fin 2025, plus d'une collectivité française sur deux de plus de 3 500 habitants avait déjà testé un système d'IA. En 2026, on parle de plusieurs centaines de projets dispersés sur le territoire — souvent isolés, rarement documentés, parfois abandonnés.</p>
+    <div class="badge-veille mb-8">● QUI</div>
 
-    <p>commun.ai cartographie ces initiatives en temps réel, projet par projet. Sans jargon. Sans promo. Sources citées, fiabilité indiquée.</p>
+    <div class="grid lg:grid-cols-[1fr_1.5fr] gap-10 lg:gap-16 items-start">
 
-    <p>Chaque mois, une lettre fait le point sur les nouveaux projets repérés et les enseignements du terrain.</p>
-  </div>
-</section>
+      <!-- Photo Nicolas dans cadre brutaliste -->
+      <div class="relative">
+        <div class="border-2 border-ink overflow-hidden bg-cream-deep" style="box-shadow: 8px 8px 0 #1A1410;">
+          <%= image_tag "nicolas_goarant.png", alt: "Nicolas Goarant, porteur de commun.ai", class: "w-full h-auto block" %>
+        </div>
+        <!-- Petit accent décoratif -->
+        <div class="hidden lg:block absolute -bottom-4 -right-4 w-20 h-20 border-2 border-persimmon -z-10"></div>
 
-<section class="bg-surface-alt py-20">
-  <div class="max-w-3xl mx-auto px-4 md:px-6">
-    <p class="font-mono text-sm uppercase tracking-widest text-accent mb-4">— Méthode —</p>
-    <h2 class="font-display font-bold text-3xl md:text-4xl text-ink leading-tight mb-8">Comment on travaille</h2>
+        <!-- Légende photo -->
+        <p class="font-mono text-sm uppercase tracking-widest text-earth mt-6">
+          NICOLAS GOARANT<br>
+          <span class="text-ink font-bold">Porteur de commun.ai</span>
+        </p>
+      </div>
 
-    <div class="space-y-6 font-sans text-lg text-ink font-medium leading-relaxed">
-      <p>Veille manuelle hebdomadaire des sources de référence : Banque des Territoires, La Gazette des Communes, Horizons Publics, Cap'Com, presse régionale, Bibliothèque IA Territoriale des Interconnectés.</p>
+      <!-- Bio -->
+      <div>
+        <h2 class="font-display font-black text-3xl md:text-4xl lg:text-5xl text-ink uppercase leading-[1.0] tracking-tight mb-8">
+          UN OBSERVATOIRE<br>
+          <span class="text-persimmon">PORTÉ PAR UNE PERSONNE</span>
+        </h2>
 
-      <p>Chaque projet est documenté avec sa source principale et un niveau de fiabilité (élevée, moyenne, faible). Aucune information n'est inventée. Si une donnée manque, elle est signalée.</p>
+        <div class="space-y-5">
+          <p class="font-body text-lg lg:text-xl text-ink leading-relaxed font-medium">
+            Nicolas Goarant est le porteur de commun.ai.
+          </p>
 
-      <p>Le code source de commun.ai est ouvert. Les données sont sous licence ouverte. Les sources sont citées.</p>
+          <p class="font-body text-lg text-ink leading-relaxed font-medium">
+            Pendant quinze ans, il a accompagné comme collaborateur de cabinet des élus à l'Assemblée nationale, à la Ville de Paris et à la Métropole du Grand Nancy. Il a vu de près comment les collectivités décident, expérimentent, parfois abandonnent.
+          </p>
+
+          <p class="font-body text-lg text-ink leading-relaxed font-medium">
+            En 2026, il achève une formation en data science. commun.ai naît de cette double expérience : connaître les collectivités de l'intérieur, savoir ce que l'IA peut et ne peut pas faire.
+          </p>
+        </div>
+
+        <!-- Liens externes -->
+        <div class="mt-8 pt-6 border-t-2 border-ink flex flex-wrap gap-3">
+          <a href="https://www.linkedin.com/in/nicolasgoarant" target="_blank" rel="noopener" class="btn-ghost" style="padding: 10px 18px; font-size: 13px;">
+            LINKEDIN ↗
+          </a>
+          <a href="mailto:contact@commun.ai" class="btn-ghost" style="padding: 10px 18px; font-size: 13px;">
+            CONTACT ↗
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="max-w-3xl mx-auto px-4 md:px-6 py-20">
-  <p class="font-mono text-sm uppercase tracking-widest text-accent mb-4">— Qui —</p>
-  <h2 class="font-display font-bold text-3xl md:text-4xl text-ink leading-tight mb-8">Le projet</h2>
+<!-- ─── 3. POURQUOI : le constat éditorial ─── -->
+<section class="bg-cream-deep py-16 lg:py-24 border-b-2 border-ink">
+  <div class="max-w-4xl mx-auto px-4 md:px-6">
 
-  <div class="space-y-6 font-sans text-lg text-ink font-medium leading-relaxed">
-    <p>commun.ai est un projet indépendant lancé en mai 2026.</p>
+    <div class="badge-veille mb-8">● POURQUOI</div>
 
-    <p>Il s'inscrit dans la lignée d'autres travaux sur la donnée publique : l'Observatoire Data Publica (qui publie un baromètre annuel), Les Interconnectés (réseau de collectivités), la Banque des Territoires (programme « Territoires de l'IA »).</p>
+    <h2 class="font-display font-black text-3xl md:text-4xl lg:text-5xl text-ink uppercase leading-[1.0] tracking-tight mb-10">
+      L'IA GAGNE<br>
+      <span class="text-persimmon">LES TERRITOIRES.</span><br>
+      PERSONNE NE LE CARTOGRAPHIE.
+    </h2>
 
-    <p>commun.ai n'est ni un cabinet de conseil, ni un éditeur de logiciel, ni un think tank. C'est une publication de veille. Le format est volontairement simple : une carte, une newsletter, des fiches.</p>
+    <div class="space-y-6">
+      <p class="font-body text-lg lg:text-xl text-ink leading-relaxed font-medium">
+        Fin 2025, plus d'une collectivité française sur deux de plus de 3 500 habitants avait déjà testé un système d'IA. En 2026, on parle de plusieurs centaines de projets dispersés sur le territoire — souvent isolés, rarement documentés, parfois abandonnés.
+      </p>
+
+      <p class="font-body text-lg text-ink leading-relaxed font-medium">
+        commun.ai cartographie ces initiatives en temps réel, projet par projet. Sans jargon. Sans promo. Sources citées, fiabilité indiquée.
+      </p>
+
+      <p class="font-body text-lg text-ink leading-relaxed font-medium">
+        Chaque mois, une lettre fait le point sur les nouveaux projets repérés, les retours d'expérience, les enseignements du terrain — y compris les échecs.
+      </p>
+    </div>
   </div>
 </section>
 
-<section class="bg-republic text-white py-20">
-  <div class="max-w-2xl mx-auto px-4 md:px-6 text-center">
-    <p class="font-mono text-sm uppercase tracking-widest text-accent-glow mb-4">— Recevoir la lettre —</p>
-    <h2 class="font-display font-bold text-3xl md:text-4xl text-white leading-tight mb-4">
-      Une publication mensuelle <span class="text-accent-glow">indépendante</span>.
+<!-- ─── 4. COMMENT : méthode et transparence ─── -->
+<section class="bg-cream py-16 lg:py-24 border-b-2 border-ink">
+  <div class="max-w-4xl mx-auto px-4 md:px-6">
+
+    <div class="badge-veille mb-8">● COMMENT</div>
+
+    <h2 class="font-display font-black text-3xl md:text-4xl lg:text-5xl text-ink uppercase leading-[1.0] tracking-tight mb-10">
+      VEILLE MANUELLE,<br>
+      <span class="text-persimmon">SOURCES CITÉES,</span><br>
+      CODE OUVERT.
     </h2>
-    <p class="font-sans text-lg text-white/95 font-medium mb-8 leading-relaxed">
-      Le 1<sup>er</sup> de chaque mois, les nouveaux projets, les retours d'expérience, les chiffres-clés. Sans jargon, sans promo.
+
+    <div class="space-y-6 mb-12">
+      <p class="font-body text-lg lg:text-xl text-ink leading-relaxed font-medium">
+        Veille hebdomadaire des sources de référence : Banque des Territoires, La Gazette des Communes, Horizons Publics, Cap'Com, presse régionale et spécialisée.
+      </p>
+
+      <p class="font-body text-lg text-ink leading-relaxed font-medium">
+        Chaque projet est documenté avec sa source principale et un niveau de fiabilité indiqué : élevée, moyenne ou faible. Aucune information n'est inventée. Si une donnée manque, elle est signalée.
+      </p>
+    </div>
+
+    <!-- Cards transparence (3 piliers) -->
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="border-2 border-ink bg-white p-5" style="box-shadow: 4px 4px 0 #1A1410;">
+        <p class="font-mono-num font-bold text-3xl text-persimmon">01</p>
+        <p class="font-display font-bold text-base text-ink uppercase leading-tight mt-2">DONNÉES OUVERTES</p>
+        <p class="font-body text-sm text-earth mt-2 leading-relaxed">
+          Les données du catalogue sont publiées sous licence ouverte (ODbL).
+        </p>
+      </div>
+
+      <div class="border-2 border-ink bg-white p-5" style="box-shadow: 4px 4px 0 #1A1410;">
+        <p class="font-mono-num font-bold text-3xl text-persimmon">02</p>
+        <p class="font-display font-bold text-base text-ink uppercase leading-tight mt-2">SOURCES CITÉES</p>
+        <p class="font-body text-sm text-earth mt-2 leading-relaxed">
+          Chaque fiche projet renvoie à sa source principale, vérifiable.
+        </p>
+      </div>
+
+      <div class="border-2 border-ink bg-white p-5" style="box-shadow: 4px 4px 0 #1A1410;">
+        <p class="font-mono-num font-bold text-3xl text-persimmon">03</p>
+        <p class="font-display font-bold text-base text-ink uppercase leading-tight mt-2">CODE OUVERT</p>
+        <p class="font-body text-sm text-earth mt-2 leading-relaxed">
+          Le code source du site est public, sur GitHub.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 5. CTA NEWSLETTER COMPACT ─── -->
+<section class="bg-ink text-cream py-16 lg:py-20">
+  <div class="max-w-3xl mx-auto px-4 md:px-6 text-center">
+
+    <p class="font-mono text-sm uppercase tracking-widest text-solar mb-4">— LA LETTRE —</p>
+
+    <h2 class="font-display font-black text-3xl md:text-4xl lg:text-5xl text-cream uppercase leading-[1.0] tracking-tight mb-6">
+      UNE LETTRE<br>
+      <span class="text-persimmon">CHAQUE MOIS.</span>
+    </h2>
+
+    <p class="font-body text-lg text-cream/90 leading-relaxed font-medium mb-8 max-w-xl mx-auto">
+      Le 1<sup>er</sup> de chaque mois, les nouveaux projets repérés, les retours d'expérience, les chiffres-clés. Premier numéro le 1<sup>er</sup> juin 2026.
     </p>
-    <%= link_to "S'abonner gratuitement", newsletter_path, class: "inline-block bg-white text-republic font-medium text-base px-8 py-3 rounded-md hover:bg-accent hover:text-white transition" %>
+
+    <%= link_to root_path + "#pitch-newsletter", class: "btn-primary inline-flex" do %>
+      RECEVOIR LA LETTRE
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    <% end %>
   </div>
 </section>
