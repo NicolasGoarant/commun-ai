@@ -35,41 +35,39 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body data-controller="smooth-scroll" class="bg-bg text-ink min-h-screen flex flex-col antialiased">
-    <div class="bg-ink text-bg py-2 px-6">
-      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 text-sm font-mono uppercase tracking-wider">
+  <body data-controller="smooth-scroll" class="bg-cream text-ink min-h-screen flex flex-col antialiased">
+    <div class="bg-ink text-cream py-2 px-6">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 font-mono uppercase tracking-widest text-xs">
         <span>ÉDITION 05 / 2026</span>
         <span class="hidden md:inline">30 PROJETS · 28 COLLECTIVITÉS · 17 DOMAINES</span>
-        <span class="hidden md:inline text-accent-glow">● VEILLE ACTIVE</span>
+        <span class="hidden md:inline text-persimmon">● VEILLE ACTIVE</span>
       </div>
     </div>
 
-    <header class="bg-surface border-b border-rule sticky top-0 z-30" data-controller="mobile-menu">
-      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <%= link_to root_path, class: "flex flex-col" do %>
-          <span class="font-display font-bold text-2xl text-ink leading-none flex items-center">
-            commun<span class="relative inline-flex items-center mx-0.5">
-              <span class="relative flex h-1.5 w-1.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent"></span>
-              </span>
-            </span><span class="text-accent">ai</span>
-          </span>
-          <span class="font-mono text-xs uppercase tracking-wider text-ink-faint mt-1 leading-none">
-            Observatoire · Édition mensuelle
-          </span>
+    <header class="bg-cream border-b-2 border-ink" data-controller="mobile-menu">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+        <%= link_to root_path, class: "flex items-center gap-3" do %>
+          <div class="relative w-10 h-10 bg-ink flex items-center justify-center">
+            <div class="relative w-2.5 h-2.5">
+              <span class="animate-ping absolute inset-0 rounded-full bg-persimmon opacity-75"></span>
+              <span class="relative block w-2.5 h-2.5 rounded-full bg-persimmon"></span>
+            </div>
+          </div>
+          <span class="font-display font-black text-2xl text-ink tracking-tight">COMMUN<span class="text-persimmon">.AI</span></span>
         <% end %>
 
-        <nav class="hidden md:flex items-center gap-8 text-base font-medium text-ink-soft">
-          <%= link_to "Carte", root_path, class: "hover:text-republic transition" %>
-          <%= link_to "Projets", projets_path, class: "hover:text-republic transition" %>
-          <%= link_to "À propos", a_propos_path, class: "hover:text-republic transition" %>
-          <%= link_to "S'abonner", newsletter_path,
-              class: "bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2 rounded-md text-base transition" %>
+        <nav class="hidden md:flex items-center gap-1">
+          <%= link_to "LA CARTE", root_path, class: "tag-uppercase px-4 py-2 text-ink hover:text-persimmon transition" %>
+          <%= link_to "LES PROJETS", projets_path, class: "tag-uppercase px-4 py-2 text-ink hover:text-persimmon transition" %>
+          <%= link_to "À PROPOS", a_propos_path, class: "tag-uppercase px-4 py-2 text-ink hover:text-persimmon transition" %>
+          <a href="#pitch-newsletter" data-action="click->smooth-scroll#scrollTo" class="btn-primary ml-4" style="padding:10px 20px; box-shadow:3px 3px 0 #1A1410;">
+            S'ABONNER
+          </a>
         </nav>
 
-        <button data-action="click->mobile-menu#toggle" class="md:hidden p-2 text-ink hover:text-accent" aria-label="Menu">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <button data-action="click->mobile-menu#toggle" class="md:hidden p-2" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#1A1410" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -81,28 +79,28 @@
       </div>
 
       <div data-mobile-menu-target="panel"
-           class="fixed top-0 right-0 z-50 h-full w-4/5 max-w-sm bg-bg shadow-2xl transform translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col">
+           class="fixed top-0 right-0 z-50 h-full w-4/5 max-w-sm bg-cream border-l-2 border-ink shadow-2xl transform translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col">
 
-        <div class="flex items-center justify-between p-6 border-b border-rule">
-          <span class="font-display font-bold text-xl text-ink">
-            commun<span class="inline-block w-1.5 h-1.5 rounded-full bg-accent mx-0.5 align-middle"></span><span class="text-accent">ai</span>
+        <div class="flex items-center justify-between p-6 border-b-2 border-ink">
+          <span class="font-display font-black text-xl text-ink uppercase tracking-tight">
+            COMMUN<span class="text-persimmon">.AI</span>
           </span>
-          <button data-action="click->mobile-menu#toggle" class="p-2 text-ink-soft hover:text-ink" aria-label="Fermer le menu">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <button data-action="click->mobile-menu#toggle" class="p-2 text-ink hover:text-persimmon" aria-label="Fermer le menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
         <nav class="flex flex-col p-6 gap-1">
-          <%= link_to "Carte", root_path, class: "block py-3 px-4 rounded-md text-lg font-medium text-ink hover:bg-rule/30 hover:text-accent transition" %>
-          <%= link_to "Projets", projets_path, class: "block py-3 px-4 rounded-md text-lg font-medium text-ink hover:bg-rule/30 hover:text-accent transition" %>
-          <%= link_to "À propos", a_propos_path, class: "block py-3 px-4 rounded-md text-lg font-medium text-ink hover:bg-rule/30 hover:text-accent transition" %>
+          <%= link_to "LA CARTE", root_path, class: "block py-3 px-4 tag-uppercase text-base text-ink hover:bg-cream-deep hover:text-persimmon transition" %>
+          <%= link_to "LES PROJETS", projets_path, class: "block py-3 px-4 tag-uppercase text-base text-ink hover:bg-cream-deep hover:text-persimmon transition" %>
+          <%= link_to "À PROPOS", a_propos_path, class: "block py-3 px-4 tag-uppercase text-base text-ink hover:bg-cream-deep hover:text-persimmon transition" %>
         </nav>
 
-        <div class="mt-auto p-6 border-t border-rule">
-          <%= link_to "S'abonner à la lettre", newsletter_path, class: "block w-full text-center bg-accent hover:bg-accent-hover text-white font-medium text-base px-6 py-3 rounded-md transition" %>
-          <p class="font-mono text-xs uppercase tracking-wider text-ink-faint mt-4 text-center">
+        <div class="mt-auto p-6 border-t-2 border-ink">
+          <%= link_to "S'ABONNER À LA LETTRE", newsletter_path, class: "btn-primary w-full justify-center" %>
+          <p class="tag-uppercase text-earth mt-4 text-center">
             Édition mensuelle gratuite
           </p>
         </div>
