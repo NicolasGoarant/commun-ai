@@ -1,92 +1,96 @@
 <% content_for :title, "#{@projet.titre} — commun.ai" %>
 
-<section class="max-w-4xl mx-auto px-6 py-12">
-  <nav class="font-mono text-sm uppercase tracking-wider text-ink-faint mb-6">
-    <%= link_to "← Retour aux projets", projets_path, class: "hover:text-republic transition" %>
-  </nav>
+<section class="bg-cream py-12 lg:py-16">
+  <div class="max-w-4xl mx-auto px-6">
+    <nav class="tag-uppercase text-earth mb-8">
+      <%= link_to "← RETOUR AUX PROJETS", projets_path, class: "hover:text-persimmon transition" %>
+    </nav>
 
-  <div class="flex items-center gap-2 flex-wrap mb-6">
-    <span class="inline-block font-mono text-sm font-medium uppercase tracking-wider px-3 py-1 rounded text-white"
-          style="background-color: <%= @projet.couleur_domaine %>;">
-      <%= @projet.domaine %>
-    </span>
-    <span class="inline-block font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">
-      <%= @projet.type_collectivite %>
-    </span>
-    <% if @projet.statut.present? %>
-      <span class="inline-block font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">
-        <%= @projet.statut %>
+    <div class="flex items-center gap-2 flex-wrap mb-6">
+      <span class="tag-domain" style="background-color: <%= @projet.couleur_domaine %>; color:#1A1410;">
+        <%= @projet.domaine %>
       </span>
-    <% end %>
-    <% if @projet.annee_lancement.present? %>
-      <span class="inline-block font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">
-        <%= @projet.annee_lancement %>
+      <span class="tag-default">
+        <%= @projet.type_collectivite %>
       </span>
-    <% end %>
-  </div>
+      <% if @projet.statut.present? %>
+        <span class="tag-default">
+          <%= @projet.statut %>
+        </span>
+      <% end %>
+      <% if @projet.annee_lancement.present? %>
+        <span class="tag-default">
+          <%= @projet.annee_lancement %>
+        </span>
+      <% end %>
+    </div>
 
-  <h1 class="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-ink leading-tight">
-    <%= @projet.titre %>
-  </h1>
-  <p class="mt-3 text-lg text-ink font-medium leading-relaxed">
-    <strong class="font-semibold text-ink"><%= @projet.collectivite %></strong>
-    <% if @projet.region.present? %>· <%= @projet.region %><% end %>
-    <% if @projet.departement.present? %>· <%= @projet.departement %><% end %>
-  </p>
-
-  <% if @projet.description_courte.present? %>
-    <p class="mt-6 text-ink text-lg font-medium leading-relaxed">
-      <%= @projet.description_courte %>
+    <h1 class="font-display font-black text-4xl md:text-5xl lg:text-6xl text-ink uppercase leading-[0.95] tracking-tight">
+      <%= @projet.titre %>
+    </h1>
+    <p class="mt-4 font-body text-lg text-ink font-medium leading-relaxed">
+      <strong class="font-bold text-ink"><%= @projet.collectivite %></strong>
+      <% if @projet.region.present? %>· <%= @projet.region %><% end %>
+      <% if @projet.departement.present? %>· <%= @projet.departement %><% end %>
     </p>
-  <% end %>
 
-  <% if @projet.impact_chiffre.present? %>
-    <div class="mt-8 bg-republic/5 border-l-4 border-republic p-5 rounded-r">
-      <div class="font-mono text-sm font-medium uppercase tracking-wider text-republic mb-1">Impact mesuré</div>
-      <div class="font-display font-semibold text-ink text-xl"><%= @projet.impact_chiffre %></div>
-    </div>
-  <% end %>
+    <% if @projet.description_courte.present? %>
+      <p class="mt-6 font-body text-ink text-lg font-medium leading-relaxed">
+        <%= @projet.description_courte %>
+      </p>
+    <% end %>
 
-  <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="bg-surface border border-rule rounded-lg p-5">
-      <div class="font-mono text-sm uppercase tracking-wider text-ink-faint">Type d'IA</div>
-      <div class="mt-1 font-sans text-ink font-medium text-base"><%= @projet.type_ia.presence || "À documenter" %></div>
-    </div>
-    <div class="bg-surface border border-rule rounded-lg p-5">
-      <div class="font-mono text-sm uppercase tracking-wider text-ink-faint">Prestataire</div>
-      <div class="mt-1 font-sans text-ink font-medium text-base"><%= @projet.prestataire.presence || "À documenter" %></div>
-    </div>
-  </div>
+    <% if @projet.impact_chiffre.present? %>
+      <div class="mt-8 bg-cream-deep border-l-4 border-persimmon border-2 border-ink p-5" style="box-shadow:4px 4px 0 #1A1410;">
+        <div class="tag-uppercase text-persimmon mb-1">IMPACT MESURÉ</div>
+        <div class="font-display font-black text-ink text-xl uppercase leading-tight"><%= @projet.impact_chiffre %></div>
+      </div>
+    <% end %>
 
-  <% if @projet.source_principale.present? || @projet.url_source.present? %>
-    <div class="mt-10 pt-6 border-t border-rule">
-      <div class="font-mono text-sm uppercase tracking-wider text-ink-faint mb-2">Source</div>
-      <div class="flex items-center gap-3 flex-wrap">
-        <% if @projet.url_source.present? %>
-          <%= link_to @projet.source_principale.presence || @projet.url_source,
-              @projet.url_source, target: "_blank", rel: "noopener",
-              class: "text-republic hover:text-republic-light font-medium underline text-base" %>
-        <% else %>
-          <span class="text-ink font-medium text-base"><%= @projet.source_principale %></span>
-        <% end %>
-        <% if @projet.fiabilite.present? %>
-          <span class="font-mono text-sm uppercase tracking-wider px-3 py-1 rounded bg-surface-alt text-ink-soft border border-rule">Fiabilité : <%= @projet.fiabilite %></span>
-        <% end %>
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white border-2 border-ink p-5" style="box-shadow:4px 4px 0 #1A1410;">
+        <div class="tag-uppercase text-earth">TYPE D'IA</div>
+        <div class="mt-2 font-body text-ink font-bold text-base"><%= @projet.type_ia.presence || "À documenter" %></div>
+      </div>
+      <div class="bg-white border-2 border-ink p-5" style="box-shadow:4px 4px 0 #1A1410;">
+        <div class="tag-uppercase text-earth">PRESTATAIRE</div>
+        <div class="mt-2 font-body text-ink font-bold text-base"><%= @projet.prestataire.presence || "À documenter" %></div>
       </div>
     </div>
-  <% end %>
 
-  <% if @projets_connexes.any? %>
-    <div class="mt-16 pt-8 border-t border-rule">
-      <h2 class="font-display font-bold text-2xl text-ink mb-6">Autres projets du domaine « <%= @projet.domaine %> »</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <% @projets_connexes.each do |connexe| %>
-          <%= link_to projet_path(connexe), class: "card-hover block bg-surface rounded-lg border border-rule p-5 hover:border-accent" do %>
-            <h3 class="font-display font-semibold text-xl text-ink leading-snug"><%= connexe.titre %></h3>
-            <p class="mt-1 text-base text-ink-soft"><%= connexe.collectivite %></p>
+    <% if @projet.source_principale.present? || @projet.url_source.present? %>
+      <div class="mt-10 pt-6 border-t-2 border-ink">
+        <div class="tag-uppercase text-earth mb-3">SOURCE</div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <% if @projet.url_source.present? %>
+            <%= link_to @projet.source_principale.presence || @projet.url_source,
+                @projet.url_source, target: "_blank", rel: "noopener",
+                class: "font-body text-republic hover:text-persimmon font-bold underline text-base" %>
+          <% else %>
+            <span class="font-body text-ink font-bold text-base"><%= @projet.source_principale %></span>
           <% end %>
-        <% end %>
+          <% if @projet.fiabilite.present? %>
+            <span class="tag-default">FIABILITÉ : <%= @projet.fiabilite %></span>
+          <% end %>
+        </div>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+
+    <% if @projets_connexes.any? %>
+      <div class="mt-16 pt-8 border-t-2 border-ink">
+        <h2 class="font-display font-black text-2xl md:text-3xl text-ink uppercase leading-tight mb-6">
+          AUTRES PROJETS DU DOMAINE<br>
+          <span class="text-persimmon">« <%= @projet.domaine %> »</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <% @projets_connexes.each do |connexe| %>
+            <%= link_to projet_path(connexe), class: "project-card project-card-shadow p-5" do %>
+              <h3 class="font-display font-black text-lg text-ink uppercase leading-tight"><%= connexe.titre %></h3>
+              <p class="mt-1 font-body text-base text-earth"><%= connexe.collectivite %></p>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
 </section>
