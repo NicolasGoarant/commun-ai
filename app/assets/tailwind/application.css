@@ -1,51 +1,151 @@
+/* Safelist classes utilisées en arbitrary values */
+.safelist-helper-do-not-remove {
+  @apply lg:grid-cols-[1.1fr_1fr] lg:grid-cols-4 grid-cols-1 grid-cols-2 lg:gap-12 gap-10;
+}
+
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #fafaf7;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f4f4ef;
+  /* Fonds */
+  --color-cream: #FFF6E9;
+  --color-cream-deep: #FBEBD3;
 
-  --color-ink: #0f172a;
-  --color-ink-soft: #475569;
-  --color-ink-faint: #94a3b8;
+  /* Encres */
+  --color-ink: #1A1410;
+  --color-ink-soft: #2C2620;
 
-  --color-rule: #e2e8f0;
-  --color-rule-strong: #cbd5e1;
+  /* Accents */
+  --color-persimmon: #FF5722;     /* orange CTA, même qu'Lichen */
+  --color-republic: #1E40AF;       /* bleu République, remplace le moss de Lichen */
+  --color-republic-bright: #3B82F6;
+  --color-republic-pale: #DBEAFE;
+  --color-solar: #FFD600;          /* jaune surligneur */
+  --color-earth: #6B5C50;
+  --color-earth-soft: #A89886;
 
-  --color-accent: #ea580c;
-  --color-accent-hover: #c2410c;
-  --color-accent-glow: #fb923c;
-  --color-republic: #1e40af;
-  --color-republic-light: #3b82f6;
+  /* Couleurs des 17 domaines (pour marqueurs carte) */
+  --color-domain-eau: #0EA5E9;
+  --color-domain-dechets: #65A30D;
+  --color-domain-voirie: #71717A;
+  --color-domain-energie: #EAB308;
+  --color-domain-mobilite: #8B5CF6;
+  --color-domain-securite: #DC2626;
+  --color-domain-environnement: #16A34A;
+  --color-domain-restauration: #F97316;
+  --color-domain-relation: #2563EB;
+  --color-domain-rh: #0891B2;
+  --color-domain-finances: #059669;
+  --color-domain-urbanisme: #7C3AED;
+  --color-domain-acculturation: #DB2777;
+  --color-domain-formation: #C026D3;
+  --color-domain-strategie: #475569;
+  --color-domain-gouvernance: #334155;
+  --color-domain-multiple: #6B7280;
 
   /* Typographie */
-  --font-display: "Manrope", system-ui, sans-serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --font-display: "Archivo", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.65;
+  background: #FFF6E9;
+  color: #1A1410;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.font-mono {
-  font-family: var(--font-mono);
-  letter-spacing: 0;
+.font-mono-num { font-family: 'JetBrains Mono', monospace; font-feature-settings: "tnum"; }
+
+/* ─── Tags catégories (adaptés aux domaines commun.ai) ─── */
+.tag-uppercase { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.tag-domain { padding:4px 10px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; display:inline-block; border:1.5px solid #1A1410; }
+.tag-default { background:#FBEBD3; color:#1A1410; padding:4px 10px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; display:inline-block; border:1px solid #1A1410; }
+.badge-edition { background:#1A1410; color:#FF5722; padding:4px 10px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; }
+.badge-veille { background:#FFD600; color:#1A1410; padding:4px 10px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; border:1.5px solid #1A1410; display:inline-block; }
+.badge-pulse { animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% {opacity:1} 50% {opacity:0.7} }
+
+/* ─── Boutons ─── */
+.btn-primary { background:#FF5722; color:#FFF6E9; border:2px solid #1A1410; padding:16px 28px; font-weight:800; font-size:15px; text-transform:uppercase; letter-spacing:0.05em; display:inline-flex; align-items:center; gap:8px; cursor:pointer; transition:all 0.15s; box-shadow:4px 4px 0 #1A1410; text-decoration:none; }
+.btn-primary:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #1A1410; }
+
+.btn-republic { background:#1E40AF; color:#FFF6E9; border:2px solid #1A1410; padding:16px 28px; font-weight:800; font-size:15px; text-transform:uppercase; letter-spacing:0.05em; display:inline-flex; align-items:center; gap:8px; cursor:pointer; transition:all 0.15s; box-shadow:4px 4px 0 #1A1410; text-decoration:none; }
+.btn-republic:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 #1A1410; }
+
+.btn-ghost { background:#FFF6E9; color:#1A1410; border:2px solid #1A1410; padding:14px 24px; font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.05em; display:inline-flex; align-items:center; gap:8px; cursor:pointer; transition:all 0.15s; text-decoration:none; }
+.btn-ghost:hover { background:#1A1410; color:#FFF6E9; }
+
+/* ─── Formulaires ─── */
+.input-field { background:#FFFFFF; border:2px solid #1A1410; padding:14px 16px; width:100%; font-size:15px; color:#1A1410; font-weight:500; }
+.input-field:focus { outline:none; box-shadow:4px 4px 0 #1E40AF; }
+.label-field { font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#1A1410; margin-bottom:8px; font-weight:800; display:block; }
+
+/* ─── Cards projets ─── */
+.project-card { background:#FFFFFF; border:2px solid #1A1410; transition:all 0.15s; cursor:pointer; text-decoration:none; color:inherit; display:block; }
+.project-card-shadow { box-shadow:6px 6px 0 #1A1410; }
+.project-card-shadow:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 #1A1410; }
+
+/* ─── Progress bars ─── */
+.progress-bar { height:8px; background:#FBEBD3; border:1.5px solid #1A1410; overflow:hidden; }
+.progress-fill { height:100%; background:#1E40AF; }
+
+/* ─── Filter chips (utilisés pour filtres par domaine) ─── */
+.filter-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border:2px solid #1A1410; background:#FFFFFF; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.15s; white-space:nowrap; text-decoration:none; color:#1A1410; }
+.filter-chip:hover { background:#FBEBD3; }
+.filter-chip.active { background:#1A1410; color:#FFF6E9; }
+.filter-chip.active-republic { background:#1E40AF; color:#FFF6E9; }
+
+/* ─── Pattern de fond (signature brutaliste) ─── */
+.dots-bg { background-image:radial-gradient(circle, #1A1410 1px, transparent 1.5px); background-size:16px 16px; }
+
+/* ─── Carte Leaflet ─── */
+.leaflet-container { background:#FBEBD3 !important; font-family:'DM Sans', sans-serif; }
+.leaflet-popup-content-wrapper { background:#FFFFFF; border:2px solid #1A1410; border-radius:0; box-shadow:4px 4px 0 #1A1410; }
+.leaflet-popup-tip { background:#1A1410; }
+
+/* ─── Marqueurs custom commun.ai ─── */
+.commun-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid #1A1410;
+  box-shadow: 2px 2px 0 #1A1410;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.commun-marker:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #1A1410;
+}
+.commun-marker.pulse-active {
+  animation: marker-pulse 2.5s ease-in-out infinite;
+}
+@keyframes marker-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
 }
 
-.text-balance { text-wrap: balance; }
-.text-pretty { text-wrap: pretty; }
+/* ─── Effets de révélation photo (gardés de la phase 11) ─── */
+.reveal-cell {
+  background: #1A1410;
+  opacity: 1;
+  transition: opacity 0.6s ease-out;
+}
+.reveal-cell.is-revealed {
+  opacity: 0;
+}
 
+/* ─── Scroll reveal ─── */
 .reveal {
   opacity: 0;
   transform: translateY(20px);
@@ -56,35 +156,8 @@ h1, h2, h3, h4, .font-display {
   transform: translateY(0);
 }
 
-.card-hover {
-  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.25s ease-out;
-}
-.card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-}
-
-@keyframes marker-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 1;
-  }
-}
-
-.leaflet-marker-pulse {
-  animation: marker-pulse 3s ease-in-out infinite;
-  transform-origin: center;
-}
-
-.reveal-cell {
-  opacity: 1;
-  transition: opacity 0.6s ease-out;
-}
-
-.reveal-cell.is-revealed {
-  opacity: 0;
+/* ─── Surligneur jaune (clin d'œil Lichen, mots-clés du H1) ─── */
+.highlight-solar {
+  background: linear-gradient(180deg, transparent 60%, #FFD600 60%);
+  padding: 0 2px;
 }
