@@ -215,34 +215,32 @@ h1, h2, h3, h4, .font-display {
   hyphens: none;
 }
 
-/* ─── FLOOR ABSOLU DES POLICES (anti-régression) ─── */
-/* Garantit que les paragraphes ne tombent jamais sous 18px, quelle que soit la classe Tailwind appliquée */
+/* ─── FLOOR ABSOLU DES POLICES À 20px (anti-régression) ─── */
+/* Tailwind text-base devient 20px, text-lg 22px, etc. */
 
 body {
-  font-size: 18px !important;
+  font-size: 20px !important;
   line-height: 1.6;
 }
 
 p {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.65;
 }
 
-/* Spécifiquement pour les paragraphes principaux de contenu (hors métadonnées) */
 article p,
 section p:not(.font-mono):not(.tag-uppercase) {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.65;
 }
 
-/* Les <li> sont aussi du contenu de lecture */
 article li,
 section li:not(.font-mono):not(.tag-uppercase) {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.6;
 }
 
-/* Exceptions autorisées (monospace technique, kickers, labels) */
+/* Exceptions autorisées : monospace technique, kickers, labels */
 .font-mono,
 .tag-uppercase,
 .label-field,
@@ -251,7 +249,7 @@ section li:not(.font-mono):not(.tag-uppercase) {
   font-size: unset;
 }
 
-/* Les classes tailwind text-* explicites ont priorité (on ne casse pas text-lg, text-xl, text-2xl, etc.) */
-p[class*="text-lg"] { font-size: 18px; }
-p[class*="text-xl"] { font-size: 20px; }
-p[class*="text-2xl"] { font-size: 24px; }
+/* Override Tailwind classes explicites */
+p[class*="text-lg"] { font-size: 20px; }
+p[class*="text-xl"] { font-size: 22px; }
+p[class*="text-2xl"] { font-size: 26px; }
