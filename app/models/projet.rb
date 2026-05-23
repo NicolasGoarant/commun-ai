@@ -62,7 +62,7 @@ class Projet < ApplicationRecord
     "à vérifier"
   ].freeze
 
-  COULEURS_DOMAINES = {
+  DOMAINES_COULEURS = {
     "Eau"                   => "#0ea5e9",
     "Déchets"               => "#65a30d",
     "Voirie"                => "#78716c",
@@ -119,7 +119,7 @@ class Projet < ApplicationRecord
   end
 
   def couleur_domaine
-    COULEURS_DOMAINES[domaine] || "#737373"
+    DOMAINES_COULEURS[domaine] || "#6b7280"
   end
 
   private
