@@ -37,9 +37,10 @@
 
   <body data-controller="smooth-scroll" class="bg-cream text-ink min-h-screen flex flex-col antialiased">
     <div class="bg-ink text-cream py-2 px-4 md:px-6">
+      <% stats = stats_bandeau %>
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 font-mono uppercase tracking-widest text-xs">
-        <span>ÉDITION 05 / 2026</span>
-        <span class="hidden md:inline">30 PROJETS · 28 COLLECTIVITÉS · 17 DOMAINES</span>
+        <span>AVANT-PREMIÈRE · MAI 2026</span>
+        <span class="hidden md:inline"><%= stats[:projets] %> PROJETS · <%= stats[:collectivites] %> COLLECTIVITÉS · <%= stats[:domaines] %> DOMAINES</span>
         <span class="hidden md:inline text-persimmon">● VEILLE ACTIVE</span>
       </div>
     </div>
