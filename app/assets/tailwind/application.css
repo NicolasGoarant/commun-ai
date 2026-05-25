@@ -66,7 +66,7 @@ h1, h2, h3, h4, .font-display {
 
 .font-mono-num { font-family: 'JetBrains Mono', monospace; font-feature-settings: "tnum"; }
 
-/* ─── Tags catégories (adaptés aux domaines commun.ai) ─── */
+/* ─── Tags catégories ─── */
 .tag-uppercase { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
 .tag-domain { padding:4px 10px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; display:inline-block; border:1.5px solid #1A1410; }
 .tag-default { background:#FBEBD3; color:#1A1410; padding:4px 10px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; display:inline-block; border:1px solid #1A1410; }
@@ -113,7 +113,7 @@ h1, h2, h3, h4, .font-display {
 .leaflet-popup-content-wrapper { background:#FFFFFF; border:2px solid #1A1410; border-radius:0; box-shadow:4px 4px 0 #1A1410; }
 .leaflet-popup-tip { background:#1A1410; }
 
-/* ─── Marqueurs custom commun.ai ─── */
+/* ─── Marqueurs custom ─── */
 .commun-marker {
   width: 22px;
   height: 22px;

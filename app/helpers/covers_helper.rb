@@ -24,7 +24,7 @@ module CoversHelper
         <line x1="20" y1="80" x2="120" y2="80" stroke="#1A1410" stroke-width="4"/>
 
         <text x="20" y="220" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" fill="#1A1410" letter-spacing="1">
-          ● COMMUN.AI
+          ● LA LETTRE &amp; LE TERRITOIRE
         </text>
       </svg>
     SVG
